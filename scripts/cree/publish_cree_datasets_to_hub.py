@@ -111,7 +111,7 @@ Watkins (1865) contains two internal dictionary halves inside one 501-page scan:
 | Bidirectional multi-reference RL tasks (`rl_tasks`) | **38,870** (`19,435` Eng->Cree · `19,435` Cree->Eng) |
 | Supervised instruction splits (`sft`) | **18,463** train / **972** validation |
 | Dictionary-grounded composition & repair tasks (`fluency_tasks`) | **34,981** train / **3,887** validation (`38,868` total) |
-| Front-matter Cree grammar tasks (`grammar_tasks`) | **720** train / **71** validation (`791` total) |
+| Front-matter Cree grammar tasks (`grammar_tasks`) | **793** train / **88** validation (`881` total) |
 | Held-out Cree-Contract varied-clue probes (`synthetic_expanded_eval`) | **2,048** validation |
 
 ---
