@@ -18,6 +18,7 @@ class HistoricalSourceProfile:
     source_year: int
     pdf_path: str
     page_count: int
+    grammar_start_pdf_page: int
     front_matter_end_pdf_page: int
     dictionary_start_pdf_page: int
     dictionary_direction: str
@@ -44,6 +45,7 @@ CREE1865_PROFILE = HistoricalSourceProfile(
     source_year=1865,
     pdf_path=str(Path("CreeDictionary.pdf")),
     page_count=492,
+    grammar_start_pdf_page=7,
     front_matter_end_pdf_page=28,
     dictionary_start_pdf_page=29,
     reverse_dictionary_transition_pdf_page=211,

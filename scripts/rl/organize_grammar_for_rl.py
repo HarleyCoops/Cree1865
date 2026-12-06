@@ -143,6 +143,13 @@ def create_verification_pattern(dakota_pattern: str, rule_type: str) -> str:
     return f"verify_{rule_type}: {dakota_pattern}"
 
 
+def join_nonempty(values) -> str:
+    """Join extracted gloss fields while ignoring null/empty values."""
+    if not values:
+        return ''
+    return ' '.join(str(value) for value in values if value is not None and str(value).strip())
+
+
 def convert_grammar_rule_to_rl(grammar_rule: dict, page_number: int) -> RLTrainingRule:
     """Convert extracted grammar rule to RL training format."""
 
@@ -194,10 +201,10 @@ def extract_interlinear_examples(interlinear: dict, page_number: int) -> List[RL
     cree_text = interlinear.get('cree_text')
     if cree_text:
         source_text = cree_text
-        gloss = ' '.join(interlinear.get('word_glosses', []))
+        gloss = join_nonempty(interlinear.get('word_glosses', []))
     elif interlinear.get('dakota_lines'):
         source_text = ' '.join(interlinear['dakota_lines'])
-        gloss = ' '.join(interlinear.get('gloss_lines', []))
+        gloss = join_nonempty(interlinear.get('gloss_lines', []))
     else:
         source_text = ''
         gloss = ''
@@ -296,7 +303,7 @@ def extract_linguistic_term_rules(linguistic_term: dict, page_number: int) -> Li
     return rules
 
 
-def organize_by_category(rl_rules: List[RLTrainingRule]) -> Dict[str, RLRuleSet]:
+def organize_by_category(rl_rules: List[RLTrainingRule], language_name: str = "Dakota") -> Dict[str, RLRuleSet]:
     """Organize rules by linguistic category."""
 
     categories = defaultdict(list)
@@ -320,7 +327,7 @@ def organize_by_category(rl_rules: List[RLTrainingRule]) -> Dict[str, RLRuleSet]
             rules=rules,
             total_examples=total_examples,
             avg_confidence=avg_conf,
-            description=f"{category.title()} rules extracted from Dakota grammar"
+            description=f"{category.title()} rules extracted from {language_name} grammar"
         )
 
     return rule_sets
@@ -366,6 +373,12 @@ def main():
         type=float,
         default=0.5,
         help="Minimum confidence threshold for rules"
+    )
+    parser.add_argument(
+        "--language-name",
+        type=str,
+        default="Dakota",
+        help="Language label used in generated summaries"
     )
 
     args = parser.parse_args()
@@ -443,7 +456,7 @@ def main():
     print(f"  Filtered out {stats['rules_filtered']} low-confidence rules")
 
     # Organize by category
-    rule_sets = organize_by_category(all_rl_rules)
+    rule_sets = organize_by_category(all_rl_rules, language_name=args.language_name)
 
     print(f"\nOrganized into {len(rule_sets)} categories:")
     for category, rule_set in rule_sets.items():

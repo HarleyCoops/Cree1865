@@ -113,6 +113,7 @@ The Cree task export provides Tinker-compatible fields:
 - `question`
 - `prompt`
 - `answer`
+- `answers` (multi-reference: every attested translation for the task)
 - `task_type`
 - `difficulty`
 - `info.special_chars`
@@ -120,8 +121,14 @@ The Cree task export provides Tinker-compatible fields:
 - `metadata.direction`
 
 Reward channels are exact match, target containment, Cree orthography
-preservation, character F1, and concise answer length. There is no Dakota
-grammar rubric and no affix/default reward channel in the Cree verifier.
+preservation, character F1, and concise answer length. As of environment
+v0.2.0 the reward is correctness-gated and multi-reference: exact and
+containment (0.75 combined weight) accept ANY attested translation — primary
+form, standalone variants, and sibling dictionary entries — while similarity
+channels are shaping only (0.25 cap), so a wrong answer cannot score well by
+imitating surface features. Affix fragments recorded as variants (e.g.
+`-num`) are never accepted as standalone answers. There is no Dakota grammar
+rubric and no affix/default reward channel in the Cree verifier.
 
 ## Limitations
 

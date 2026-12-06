@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
+from dakota_extraction.datasets.cree_answer_key import CreeAnswerKey
 from dakota_extraction.datasets.cree_task_generator import (
     NormalizedCreeEntry,
     build_qa_pairs,
@@ -115,8 +116,10 @@ class CreeTrainingDatasetBuilder:
             raise ValueError("No valid entries remained after filtering incomplete Cree dictionary rows.")
 
         self._validate_entries(valid_entries, stats)
+        answer_key = CreeAnswerKey.from_entries(valid_entries)
+        answer_key.write_json(self.output_dir / "answer_key.json")
         self._write_sft_datasets(valid_entries)
-        self._write_rl_tasks(valid_entries)
+        self._write_rl_tasks(valid_entries, answer_key)
         self._write_qa_pairs(valid_entries)
         stats.sample_for_review = self._write_spot_check(valid_entries)
         self._write_rejected_entries(rejected_entries)
@@ -234,10 +237,14 @@ class CreeTrainingDatasetBuilder:
             (build_sft_example(entry) for entry in shuffled[split_index:]),
         )
 
-    def _write_rl_tasks(self, entries: List[NormalizedCreeEntry]) -> None:
+    def _write_rl_tasks(
+        self,
+        entries: List[NormalizedCreeEntry],
+        answer_key: Optional[CreeAnswerKey] = None,
+    ) -> None:
         self._write_jsonl(
             self.output_dir / "rl_tasks_all.jsonl",
-            (task for entry in entries for task in build_rl_tasks(entry)),
+            (task for entry in entries for task in build_rl_tasks(entry, answer_key)),
         )
 
     def _write_qa_pairs(self, entries: List[NormalizedCreeEntry]) -> None:

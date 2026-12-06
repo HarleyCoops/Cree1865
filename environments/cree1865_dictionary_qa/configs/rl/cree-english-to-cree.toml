@@ -1,0 +1,27 @@
+name = "cree1865-english-to-cree"
+model = "poolside/Laguna-XS.2"
+max_steps = 800
+batch_size = 64
+rollouts_per_example = 8
+learning_rate = 4e-5
+
+[sampling]
+max_tokens = 128
+enable_thinking = false
+
+[[env]]
+id = "cree1865_dictionary_qa"
+args = { task_type_filter = ["word_translation"], direction_filter = ["english_to_cree"], max_examples = -1, eval_fraction = 0.0, eval_examples = 0, seed = 1865 }
+
+[eval]
+interval = 20
+num_examples = 256
+rollouts_per_example = 1
+
+[checkpoints]
+interval = 20
+keep_cloud = 4
+
+[adapters]
+interval = 20
+keep_last = 4

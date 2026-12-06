@@ -49,6 +49,24 @@ def _resolve_pages(
     return list(fallback_pages)
 
 
+def _resolve_grammar_pages(
+    explicit_pages: Sequence[int] | None,
+    start_page: int | None,
+    end_page: int | None,
+    sample: bool,
+) -> list[int]:
+    if sample:
+        return _resolve_pages(
+            explicit_pages,
+            start_page,
+            end_page,
+            CREE1865_PROFILE.sample_front_matter_pages,
+        )
+    if explicit_pages or start_page is not None:
+        return _resolve_pages(explicit_pages, start_page, end_page, ())
+    return list(range(CREE1865_PROFILE.grammar_start_pdf_page, CREE1865_PROFILE.front_matter_end_pdf_page + 1))
+
+
 def _render_selected_pages(
     pdf_path: Path,
     output_dir: Path,
@@ -112,6 +130,7 @@ def main() -> int:
     parser.add_argument("--grammar-pages", nargs="*", type=int, help="Explicit grammar/front-matter PDF pages to render")
     parser.add_argument("--grammar-start-page", type=int, help="Grammar/front-matter range start page")
     parser.add_argument("--grammar-end-page", type=int, help="Grammar/front-matter range end page inclusive")
+    parser.add_argument("--sample-grammar-pages", action="store_true", help="Use the pinned two-page grammar smoke sample instead of the full front-matter range")
     parser.add_argument("--reverse-pages", nargs="*", type=int, help="Explicit reverse dictionary PDF pages to render/extract")
     parser.add_argument("--reverse-start-page", type=int, help="Reverse dictionary range start page")
     parser.add_argument("--reverse-end-page", type=int, help="Reverse dictionary range end page inclusive")
@@ -132,11 +151,11 @@ def main() -> int:
         args.dictionary_end_page,
         CREE1865_PROFILE.sample_dictionary_pages,
     )
-    grammar_pages = _resolve_pages(
+    grammar_pages = _resolve_grammar_pages(
         args.grammar_pages,
         args.grammar_start_page,
         args.grammar_end_page,
-        CREE1865_PROFILE.sample_front_matter_pages,
+        args.sample_grammar_pages,
     )
     reverse_pages = _resolve_pages(
         args.reverse_pages,

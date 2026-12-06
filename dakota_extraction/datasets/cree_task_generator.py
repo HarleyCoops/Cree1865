@@ -7,9 +7,9 @@ import re
 
 
 CREE_ORTHOGRAPHY_CHARS = set(
-    "\u0101\u0113\u012b\u014d\u016b"
-    "\u00e1\u00e9\u00ed\u00f3\u00fa"
-    "\u00e2\u00ea\u00ee\u00f4\u00fb"
+    "āēīōū"
+    "áéíóú"
+    "âêîôû"
 )
 
 
@@ -104,8 +104,39 @@ def _task_metadata(entry: NormalizedCreeEntry, direction: str) -> dict[str, obje
     }
 
 
-def build_forward_task(entry: NormalizedCreeEntry) -> dict[str, object]:
-    """English-to-Cree lookup task."""
+def _standalone_variants(entry: NormalizedCreeEntry) -> list[str]:
+    """Variants that are full forms; affix fragments (``-num``) are excluded."""
+    variants: list[str] = []
+    for variant in entry.variants:
+        value = str(variant or "").strip()
+        if len(value) < 2 or value.startswith("-") or value.endswith("-"):
+            continue
+        if any(char.isalpha() for char in value):
+            variants.append(value)
+    return variants
+
+
+def _dedupe_answers(candidates: list[str]) -> list[str]:
+    seen: set[str] = set()
+    ordered: list[str] = []
+    for candidate in candidates:
+        value = str(candidate or "").strip()
+        key = value.casefold()
+        if not value or key in seen:
+            continue
+        seen.add(key)
+        ordered.append(value)
+    return ordered
+
+
+def build_forward_task(entry: NormalizedCreeEntry, answer_key=None) -> dict[str, object]:
+    """English-to-Cree lookup task.
+
+    When ``answer_key`` (a ``CreeAnswerKey``) is provided, ``answers`` carries
+    every attested Cree form for the English headword across the whole
+    dictionary; otherwise it falls back to this entry's primary form plus its
+    standalone variants. ``answer`` stays the canonical single reference.
+    """
     prompt_lines = [
         "Translate the following English headword into Cree.",
         f"English: {entry.english_headword}",
@@ -119,21 +150,32 @@ def build_forward_task(entry: NormalizedCreeEntry) -> dict[str, object]:
 
     prompt = "\n".join(prompt_lines) + "\n"
     difficulty = estimate_difficulty(entry)
+    if answer_key is not None:
+        answers = list(answer_key.forward_references(entry))
+    else:
+        answers = _dedupe_answers([entry.cree_primary, *_standalone_variants(entry)])
+    info = _base_info(entry, "word_translation", entry.cree_primary)
+    info["answers"] = answers
     return {
         "id": f"{entry.entry_id}_english_to_cree",
         "task_id": f"{entry.entry_id}_english_to_cree",
         "prompt": prompt,
         "question": prompt,
         "answer": entry.cree_primary,
+        "answers": answers,
         "task_type": "word_translation",
         "difficulty": difficulty,
-        "info": _base_info(entry, "word_translation", entry.cree_primary),
+        "info": info,
         "metadata": _task_metadata(entry, "english_to_cree"),
     }
 
 
-def build_backward_task(entry: NormalizedCreeEntry) -> dict[str, object]:
-    """Cree-to-English reverse lookup task."""
+def build_backward_task(entry: NormalizedCreeEntry, answer_key=None) -> dict[str, object]:
+    """Cree-to-English reverse lookup task.
+
+    ``answers`` carries every English gloss attested for the Cree form when an
+    answer key is supplied.
+    """
     prompt_lines = [
         "Give the English meaning of this Cree word or phrase.",
         f"Cree: {entry.cree_primary}",
@@ -145,14 +187,20 @@ def build_backward_task(entry: NormalizedCreeEntry) -> dict[str, object]:
 
     prompt = "\n".join(prompt_lines) + "\n"
     difficulty = estimate_difficulty(entry)
+    if answer_key is not None:
+        answers = list(answer_key.backward_references(entry))
+    else:
+        answers = _dedupe_answers([entry.english_headword])
     info = _base_info(entry, "reverse_translation", entry.english_headword)
     info["special_chars"] = []
+    info["answers"] = answers
     return {
         "id": f"{entry.entry_id}_cree_to_english",
         "task_id": f"{entry.entry_id}_cree_to_english",
         "prompt": prompt,
         "question": prompt,
         "answer": entry.english_headword,
+        "answers": answers,
         "task_type": "reverse_translation",
         "difficulty": difficulty,
         "info": info,
@@ -160,9 +208,9 @@ def build_backward_task(entry: NormalizedCreeEntry) -> dict[str, object]:
     }
 
 
-def build_rl_tasks(entry: NormalizedCreeEntry) -> list[dict[str, object]]:
+def build_rl_tasks(entry: NormalizedCreeEntry, answer_key=None) -> list[dict[str, object]]:
     """Return the core forward and backward RL tasks."""
-    return [build_forward_task(entry), build_backward_task(entry)]
+    return [build_forward_task(entry, answer_key), build_backward_task(entry, answer_key)]
 
 
 def build_qa_pairs(entry: NormalizedCreeEntry) -> list[dict[str, object]]:

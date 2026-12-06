@@ -58,7 +58,7 @@ def build_argument_parser() -> argparse.ArgumentParser:
     parser.add_argument("--renderer-name", default=None, help="Optional Tinker renderer override.")
     parser.add_argument(
         "--rubric-name",
-        choices=["dakota", "cree"],
+        choices=["dakota", "cree", "cree_grammar", "cree_fluency"],
         default="dakota",
         help="Reward rubric/environment family to use for scoring.",
     )
@@ -66,6 +66,12 @@ def build_argument_parser() -> argparse.ArgumentParser:
     parser.add_argument("--group-size", type=int, default=16, help="Rollouts per GRPO group.")
     parser.add_argument("--max-examples", type=int, default=-1, help="Limit number of training examples.")
     parser.add_argument("--max-steps", type=int, default=None, help="Limit number of Tinker training iterations.")
+    parser.add_argument(
+        "--repeat-train-batches",
+        type=int,
+        default=0,
+        help="Cycle the training dataset for this many batches; useful for multi-epoch RL runs.",
+    )
     parser.add_argument("--eval-examples", type=int, default=-1, help="Limit number of eval examples.")
     parser.add_argument("--eval-fraction", type=float, default=0.1, help="Eval split when eval_path not provided.")
     parser.add_argument("--system-prompt", default=None, help="Override the default system prompt.")
@@ -117,6 +123,7 @@ def build_dataset_builder(args: argparse.Namespace) -> DakotaGrammarDatasetBuild
         task_filter=args.task_filter,
         seed=args.seed,
         shuffle=not args.no_shuffle,
+        repeat_train_batches=args.repeat_train_batches,
     )
 
 

@@ -1,0 +1,27 @@
+{
+  "source": "cree_dictionary_grounded_fluency_v1",
+  "source_anchor_count": 19435,
+  "grammar_rule_count": 327,
+  "task_count": 38868,
+  "task_type_counts": {
+    "dictionary_grounded_fluency": 38868
+  },
+  "fluency_task_counts": {
+    "compose_phrase": 19434,
+    "repair_phrase": 19434
+  },
+  "banned_task_types": [
+    "word_translation",
+    "reverse_translation"
+  ],
+  "banned_task_count": 0,
+  "grammar_only": false,
+  "bounded_fluency": "dictionary_grounded",
+  "outputs": {
+    "complete": "dakota_rl_training\\datasets\\cree_fluency_tasks_complete.jsonl",
+    "train": "dakota_rl_training\\datasets\\cree_fluency_tasks_train.jsonl",
+    "eval": "dakota_rl_training\\datasets\\cree_fluency_tasks_eval.jsonl",
+    "sample": "dakota_rl_training\\datasets\\cree_fluency_tasks_sample.json",
+    "report": "dakota_rl_training\\datasets\\cree_fluency_tasks_report.json"
+  }
+}

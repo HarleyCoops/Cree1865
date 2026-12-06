@@ -32,6 +32,9 @@ DEFAULT_SYSTEM_PROMPT = (
 CREE_ORTHOGRAPHY_CHARS = set(
     "āēīōūâêîôûáéíóúĀĒĪŌŪÂÊÎÔÛÁÉÍÓÚ-'’"
 )
+# Diacritic letters only — hyphens/apostrophes are legitimate in English glosses,
+# so spurious-mark detection must not count them.
+CREE_DIACRITIC_CHARS = CREE_ORTHOGRAPHY_CHARS - set("-'’")
 WORD_CHARS = set("-'’")
 
 
@@ -104,10 +107,45 @@ def _is_url(source: str | Path) -> bool:
     return isinstance(source, str) and source.startswith(("http://", "https://"))
 
 
+def _is_hub_id(source: str | Path) -> bool:
+    return isinstance(source, str) and source.startswith("hf://")
+
+
+def _parse_hub_spec(source: str) -> tuple[str, str | None]:
+    """Parse ``hf://org/name[:config]`` into (dataset_id, config_name)."""
+    ident = source.removeprefix("hf://").removeprefix("datasets/").strip("/")
+    config: str | None = None
+    if ":" in ident:
+        ident, config = ident.split(":", 1)
+    if not ident or "/" not in ident:
+        raise ValueError(f"Invalid Hugging Face dataset spec: {source}")
+    return ident, config or None
+
+
+def _read_hub_rows(source: str, split: str) -> list[dict[str, Any]]:
+    from datasets import load_dataset
+
+    dataset_id, config = _parse_hub_spec(source)
+    dataset = load_dataset(dataset_id, config, split=split)
+    rows: list[dict[str, Any]] = []
+    for row in dataset:
+        record = dict(row)
+        for key in ("info", "metadata"):
+            value = record.get(key)
+            if isinstance(value, str) and value.strip().startswith("{"):
+                try:
+                    record[key] = json.loads(value)
+                except json.JSONDecodeError:
+                    record[key] = {}
+        if (record.get("question") or record.get("prompt")) and record.get("answer"):
+            rows.append(record)
+    return rows
+
+
 def _resolve_dataset_source(dataset_path: str | Path | None) -> str | Path:
     if dataset_path is not None:
         source = dataset_path
-        if not _is_url(source) and not Path(source).expanduser().exists():
+        if not _is_url(source) and not _is_hub_id(source) and not Path(source).expanduser().exists():
             raise FileNotFoundError(f"Cree dataset not found: {source}")
         return source
 
@@ -136,6 +174,15 @@ def _prepare_records(raw_rows: Sequence[dict[str, Any]]) -> list[dict[str, Any]]
         direction = metadata.get("direction") or info.get("direction")
         entry_id = metadata.get("entry_id") or info.get("rule_id")
         page = metadata.get("page") or info.get("page")
+        raw_answers = list(row.get("answers") or info.get("answers") or [])
+        answers: list[str] = []
+        seen_answers: set[str] = set()
+        for candidate in [answer, *raw_answers]:
+            value = str(candidate or "").strip()
+            key = _normalize(value)
+            if value and key and key not in seen_answers:
+                seen_answers.add(key)
+                answers.append(value)
         prepared_info: dict[str, Any] = {
             **info,
             "task_type": task_type,
@@ -143,6 +190,7 @@ def _prepare_records(raw_rows: Sequence[dict[str, Any]]) -> list[dict[str, Any]]
             "direction": direction,
             "entry_id": entry_id,
             "page": page,
+            "answers": answers,
             "verification_pattern": info.get("verification_pattern"),
             "hints": info.get("hints") or [],
             "special_chars": info.get("special_chars") or [],
@@ -161,8 +209,136 @@ def _prepare_records(raw_rows: Sequence[dict[str, Any]]) -> list[dict[str, Any]]
     return records
 
 
+def _augment_multi_reference(records: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Expand ``info["answers"]`` with cross-entry attested translations.
+
+    Legacy task files carry one answer per row, but forward/backward tasks for
+    the same ``entry_id`` jointly attest an (english, cree) pair. Grouping those
+    pairs across entries recovers every attested Cree form per English headword
+    and every gloss per Cree form — deterministically, from the dataset alone.
+    """
+    english_by_entry: dict[str, str] = {}
+    cree_by_entry: dict[str, str] = {}
+    for record in records:
+        info = record.get("info") or {}
+        entry_id = str(info.get("entry_id") or "")
+        direction = str(info.get("direction") or "").strip().lower()
+        if not entry_id:
+            continue
+        if direction == "english_to_cree":
+            cree_by_entry[entry_id] = str(record.get("answer") or "")
+        elif direction == "cree_to_english":
+            english_by_entry[entry_id] = str(record.get("answer") or "")
+
+    cree_forms_by_english: dict[str, list[str]] = {}
+    glosses_by_cree: dict[str, list[str]] = {}
+    for entry_id, english in english_by_entry.items():
+        cree = cree_by_entry.get(entry_id, "")
+        if not english.strip() or not cree.strip():
+            continue
+        english_key, cree_key = _normalize(english), _normalize(cree)
+        forms = cree_forms_by_english.setdefault(english_key, [])
+        if all(_normalize(form) != cree_key for form in forms):
+            forms.append(cree)
+        glosses = glosses_by_cree.setdefault(cree_key, [])
+        if all(_normalize(gloss) != english_key for gloss in glosses):
+            glosses.append(english)
+
+    for record in records:
+        info = record.get("info") or {}
+        entry_id = str(info.get("entry_id") or "")
+        direction = str(info.get("direction") or "").strip().lower()
+        if direction == "english_to_cree":
+            english = english_by_entry.get(entry_id, "")
+            extra = cree_forms_by_english.get(_normalize(english), []) if english else []
+        elif direction == "cree_to_english":
+            cree = cree_by_entry.get(entry_id, "")
+            extra = glosses_by_cree.get(_normalize(cree), []) if cree else []
+        else:
+            continue
+        if not extra:
+            continue
+        answers = list(info.get("answers") or [str(record.get("answer") or "")])
+        seen = {_normalize(existing) for existing in answers}
+        for candidate in extra:
+            key = _normalize(candidate)
+            if key and key not in seen:
+                seen.add(key)
+                answers.append(candidate)
+        info["answers"] = [value for value in answers if str(value).strip()]
+    return list(records)
+
+
+def _normalize_filter(values: str | Sequence[str] | None) -> set[str]:
+    if values is None:
+        return set()
+    if isinstance(values, str):
+        return {values.strip().lower()} if values.strip() else set()
+    return {str(value).strip().lower() for value in values if str(value).strip()}
+
+
+def _filter_records(
+    records: Sequence[dict[str, Any]],
+    *,
+    task_type_filter: str | Sequence[str] | None = None,
+    direction_filter: str | Sequence[str] | None = None,
+) -> list[dict[str, Any]]:
+    task_types = _normalize_filter(task_type_filter)
+    directions = _normalize_filter(direction_filter)
+    filtered: list[dict[str, Any]] = []
+    for record in records:
+        info = record.get("info") or {}
+        task_type = str(record.get("task") or info.get("task_type") or "").strip().lower()
+        direction = str(info.get("direction") or "").strip().lower()
+        if task_types and task_type not in task_types:
+            continue
+        if directions and direction not in directions:
+            continue
+        filtered.append(record)
+    return filtered
+
+
+def _references(answer: Any, info: dict[str, Any] | None) -> list[str]:
+    """All attested references for a task: canonical answer first, then variants."""
+    candidates: list[Any] = [answer]
+    if info:
+        candidates.extend(info.get("answers") or [])
+    seen: set[str] = set()
+    references: list[str] = []
+    for candidate in candidates:
+        value = str(candidate or "").strip()
+        key = _normalize(value)
+        if not value or not key or key in seen:
+            continue
+        seen.add(key)
+        references.append(value)
+    return references
+
+
+def _best_reference(response: str, references: Sequence[str]) -> str:
+    """Reference most similar to the response (char F1); canonical wins ties."""
+    if not references:
+        return ""
+    best = references[0]
+    best_score = -1.0
+    for reference in references:
+        score = _char_f1(response, reference)
+        if score > best_score:
+            best, best_score = reference, score
+    return best
+
+
 class CreeDictionaryRubric(vf.Rubric):
-    """Continuous reward for Watkins 1865 Cree dictionary lookup tasks."""
+    """Correctness-gated, multi-reference reward for Watkins 1865 lookup tasks.
+
+    A completion is correct when it matches ANY attested translation
+    (``info["answers"]``: primary form, standalone variants, sibling entries),
+    not just the single canonical answer. Correctness channels (exact +
+    containment) carry 0.75 of the reward; similarity channels (char F1,
+    orthography, length) are shaping only and cap at 0.25, so a wrong answer
+    cannot score well by imitating surface features. Deterministic — no LLM
+    judge. Channel names are stable for W&B ledger continuity.
+    """
 
     def __init__(self) -> None:
         super().__init__(
@@ -173,40 +349,77 @@ class CreeDictionaryRubric(vf.Rubric):
                 self.char_f1_reward,
                 self.length_reward,
             ],
-            weights=[0.20, 0.25, 0.20, 0.20, 0.15],
+            weights=[0.45, 0.30, 0.10, 0.10, 0.05],
         )
 
-    async def exact_reward(self, completion: Any, answer: str, **_: Any) -> float:
-        return float(_normalize(_extract_response(completion)) == _normalize(answer))
-
-    async def target_containment_reward(self, completion: Any, answer: str, **_: Any) -> float:
+    async def exact_reward(
+        self, completion: Any, answer: str, info: dict[str, Any] | None = None, **_: Any
+    ) -> float:
         response = _normalize(_extract_response(completion))
-        target = _normalize(answer)
-        if not target:
-            return 0.0
-        if target in response:
-            return 1.0
-        compact_target = _compact(answer)
-        compact_response = _compact(response)
-        return float(bool(compact_target and compact_target in compact_response))
+        return float(any(response == _normalize(ref) for ref in _references(answer, info)))
 
-    async def orthography_reward(self, completion: Any, answer: str, **_: Any) -> float:
-        expected_marks = _orthography_marks(answer)
+    async def target_containment_reward(
+        self, completion: Any, answer: str, info: dict[str, Any] | None = None, **_: Any
+    ) -> float:
+        """Any attested reference appears in the response, scaled by precision.
+
+        The precision factor ``min(1, 2*len(ref)/len(response))`` keeps full
+        credit for answers up to twice the reference length and decays
+        hyperbolically beyond that, so embedding the target in a dump of
+        candidate strings does not pay.
+        """
+        response = _extract_response(completion)
+        normalized_response = _normalize(response)
+        compact_response = _compact(response)
+        best = 0.0
+        for reference in _references(answer, info):
+            normalized_ref = _normalize(reference)
+            compact_ref = _compact(reference)
+            present = bool(
+                (normalized_ref and normalized_ref in normalized_response)
+                or (compact_ref and compact_ref in compact_response)
+            )
+            if not present:
+                continue
+            precision = min(1.0, (2 * max(len(compact_ref), 1)) / max(len(compact_response), 1))
+            best = max(best, precision)
+        return best
+
+    async def orthography_reward(
+        self, completion: Any, answer: str, info: dict[str, Any] | None = None, **_: Any
+    ) -> float:
+        """Recall of Cree marks vs the best-matching reference.
+
+        When the reference carries no marks (English-target tasks), the channel
+        rewards NOT hallucinating Cree diacritics instead of returning zero.
+        """
+        response = _extract_response(completion)
+        reference = _best_reference(response, _references(answer, info))
+        expected_marks = _orthography_marks(reference)
         if not expected_marks:
-            return 0.0
-        response_marks = Counter(_orthography_marks(_extract_response(completion)))
+            spurious = sum(
+                1 for char in unicodedata.normalize("NFC", response) if char in CREE_DIACRITIC_CHARS
+            )
+            return float(spurious == 0)
+        response_marks = Counter(_orthography_marks(response))
         expected_counts = Counter(expected_marks)
         hits = sum(min(response_marks[char], count) for char, count in expected_counts.items())
         return hits / sum(expected_counts.values())
 
-    async def char_f1_reward(self, completion: Any, answer: str, **_: Any) -> float:
-        return float(_char_f1(_extract_response(completion), answer))
+    async def char_f1_reward(
+        self, completion: Any, answer: str, info: dict[str, Any] | None = None, **_: Any
+    ) -> float:
+        response = _extract_response(completion)
+        return float(_char_f1(response, _best_reference(response, _references(answer, info))))
 
-    async def length_reward(self, completion: Any, answer: str, **_: Any) -> float:
+    async def length_reward(
+        self, completion: Any, answer: str, info: dict[str, Any] | None = None, **_: Any
+    ) -> float:
         response = _extract_response(completion).strip()
         if not response:
             return 0.0
-        answer_len = max(len(answer.strip()), 1)
+        reference = _best_reference(response, _references(answer, info)) or str(answer or "")
+        answer_len = max(len(reference.strip()), 1)
         ratio = len(response) / answer_len
         if 0.5 <= ratio <= 2.0:
             return 1.0
@@ -219,9 +432,26 @@ def build_dataset(
     max_examples: int = -1,
     seed: int = 42,
     shuffle: bool = True,
+    task_type_filter: str | Sequence[str] | None = None,
+    direction_filter: str | Sequence[str] | None = None,
+    augment_multi_reference: bool = True,
+    dataset_split: str = "train",
 ) -> Dataset:
     source = _resolve_dataset_source(dataset_path)
-    records = _prepare_records(_read_jsonl(source))
+    if _is_hub_id(source):
+        raw_rows = _read_hub_rows(str(source), dataset_split)
+    else:
+        raw_rows = _read_jsonl(source)
+    records = _prepare_records(raw_rows)
+    if augment_multi_reference:
+        # Augment BEFORE filtering so counterpart tasks in the other direction
+        # still contribute their attested pairs to the answer sets.
+        records = _augment_multi_reference(records)
+    records = _filter_records(
+        records,
+        task_type_filter=task_type_filter,
+        direction_filter=direction_filter,
+    )
     if not records:
         raise ValueError("No usable Cree dictionary QA records found")
     if shuffle:
@@ -250,6 +480,10 @@ def load_environment(
     sampling_args: dict[str, Any] | None = None,
     seed: int = 42,
     shuffle: bool = True,
+    task_type_filter: str | Sequence[str] | None = None,
+    direction_filter: str | Sequence[str] | None = None,
+    augment_multi_reference: bool = True,
+    dataset_split: str = "train",
     **_: Any,
 ) -> vf.Environment:
     # Prime's generic eval harness may pass multi-turn kwargs to installed environments.
@@ -258,6 +492,10 @@ def load_environment(
         max_examples=max_examples,
         seed=seed,
         shuffle=shuffle,
+        task_type_filter=task_type_filter,
+        direction_filter=direction_filter,
+        augment_multi_reference=augment_multi_reference,
+        dataset_split=dataset_split,
     )
     train_dataset, eval_dataset = _split_dataset(dataset, eval_fraction, eval_examples, seed)
     prompt = system_prompt or DEFAULT_SYSTEM_PROMPT

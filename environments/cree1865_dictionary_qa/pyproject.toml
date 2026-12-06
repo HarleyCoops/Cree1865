@@ -1,7 +1,7 @@
 [project]
 name = "cree1865-dictionary-qa"
 description = "Prime Verifiers environment for Watkins 1865 Cree dictionary QA tasks."
-version = "0.1.2"
+version = "0.2.0"
 tags = ["single-turn", "cree", "dictionary", "qa", "translation", "rl"]
 requires-python = ">=3.10"
 authors = [

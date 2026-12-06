@@ -98,6 +98,43 @@ def test_cree_dataset_builder_preserves_fields_and_shuffles_before_cap(tmp_path:
     assert row["info"]["page"] >= 29
 
 
+def test_cree_dataset_builder_filters_to_english_to_cree(tmp_path: Path) -> None:
+    dataset_path = tmp_path / "mixed_tasks.jsonl"
+    word_row = {
+        "id": "word_1",
+        "question": "What is the Cree for 'Door'?",
+        "answer": "Kistookun",
+        "task_type": "word_translation",
+        "difficulty": "easy",
+        "info": {"task_type": "word_translation", "difficulty": "easy", "direction": "english_to_cree"},
+        "metadata": {"direction": "english_to_cree", "entry_id": "word_1"},
+    }
+    reverse_row = {
+        "id": "reverse_1",
+        "question": "What is the English for 'Kistookun'?",
+        "answer": "Door",
+        "task_type": "reverse_translation",
+        "difficulty": "easy",
+        "info": {"task_type": "reverse_translation", "difficulty": "easy", "direction": "cree_to_english"},
+        "metadata": {"direction": "cree_to_english", "entry_id": "reverse_1"},
+    }
+    dataset_path.write_text(
+        "\n".join(json.dumps(row, ensure_ascii=False) for row in [word_row, reverse_row]),
+        encoding="utf-8",
+    )
+
+    dataset = build_dataset(
+        dataset_path=dataset_path,
+        task_type_filter=["word_translation"],
+        direction_filter=["english_to_cree"],
+        shuffle=False,
+    )
+
+    assert len(dataset) == 1
+    assert dataset[0]["id"] == "word_1"
+    assert dataset[0]["info"]["direction"] == "english_to_cree"
+
+
 def test_cree_dataset_builder_uses_packaged_smoke_data_when_repo_data_is_absent(
     monkeypatch: Any, tmp_path: Path
 ) -> None:

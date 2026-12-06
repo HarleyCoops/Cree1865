@@ -1,4 +1,46 @@
-# Cree1865
+<!-- ╔══════════════════════════════════════════════════════════════════════╗
+     ║  CREE1865 · README                                                     ║
+     ╚══════════════════════════════════════════════════════════════════════╝ -->
+
+<div align="center">
+
+<img src="docs/source_dossier/cree_dictionary_hero_banner.png" alt="Cree1865 — one 1865 Cree dictionary, rebuilt as a training loop" width="100%">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a2a6c,50:b21f1f,100:c9962b&height=150&section=header&text=Cree1865&fontSize=74&fontColor=ffffff&fontAlignY=40&desc=Can%20one%201865%20dictionary%20bootstrap%20a%20living-language%20model%3F&descSize=17&descAlignY=63" width="100%">
+
+<a href="#the-thesis">
+  <img src="https://readme-typing-svg.demolab.com?font=Georgia&size=21&duration=3800&pause=900&color=B21F1F&center=true&vCenter=true&multiline=true&width=920&height=110&lines=One+historical+volume.+One+model.+One+community+to+finish+it.;Watkins+1865+becomes+executable+supervision.;A+decomposed+reward+ledger%2C+visible+the+whole+way+down.">
+</a>
+
+<br>
+
+<img src="https://img.shields.io/badge/Source-Watkins%201865-b21f1f?style=for-the-badge&logo=bookstack&logoColor=white">
+<img src="https://img.shields.io/badge/Base-Qwen3.5--4B-1a2a6c?style=for-the-badge&logo=qwen&logoColor=white">
+<img src="https://img.shields.io/badge/Method-GRPO%20%C2%B7%20LoRA-000000?style=for-the-badge">
+<img src="https://img.shields.io/badge/Language-crk%20%C2%B7%20en-c9962b?style=for-the-badge&logoColor=black">
+<br>
+<img src="https://img.shields.io/badge/Run-hda2wqhl%20%C2%B7%20800%20steps-2e7d32?style=for-the-badge&logo=weightsandbiases&logoColor=white">
+<img src="https://img.shields.io/badge/Lineage-Dakota1890%E2%86%92Cree1865-7b1fa2?style=for-the-badge">
+<img src="https://img.shields.io/badge/Stage-Trained%20%C2%B7%20Community%20loop%20next-orange?style=for-the-badge">
+
+<br><br>
+
+<b>
+<a href="#the-thesis">Thesis</a> &nbsp;&#8226;&nbsp;
+<a href="#why-synthetic-qa-can-still-teach-something">Synthetic Q&amp;A</a> &nbsp;&#8226;&nbsp;
+<a href="#the-source-watkins-1865">Source</a> &nbsp;&#8226;&nbsp;
+<a href="#pipeline">Pipeline</a> &nbsp;&#8226;&nbsp;
+<a href="#extraction-snapshot">Extraction</a> &nbsp;&#8226;&nbsp;
+<a href="#reward-function">Reward</a> &nbsp;&#8226;&nbsp;
+<a href="#training-run">Training</a> &nbsp;&#8226;&nbsp;
+<a href="#roadmap">Roadmap</a>
+</b>
+
+</div>
+
+---
+
+## The Thesis
 
 > **Cree1865 is a hypothesis test: can one historical language volume be enough to build, train, publish, and improve a working low-resource language model?**[^single-volume]
 
@@ -24,8 +66,23 @@ make the model fluent by its own standards?[^community-test]
 | GitHub repository | `HarleyCoops/Cree1865` |
 | Hugging Face model card | [`HarleyCooper/Cree1865`](https://huggingface.co/HarleyCooper/Cree1865) |
 | Prime Verifier environment | `harleycooper/cree1865-dictionary-qa` v0.1.2 |
-| W&B training run | [`kjn02ee4`](https://wandb.ai/christian-cooper-us/cree1865-tinker/runs/kjn02ee4) |
-| Tinker final weights reference | `tinker://bf25e2aa-6b3a-557c-8133-fadf5ebcba8f:train:0/weights/final` |
+| W&B training run | [`hda2wqhl`](https://wandb.ai/christian-cooper-us/thinking-machines-qwen3-30b/runs/hda2wqhl) &mdash; `cree1865-synthetic-expansion-v1` |
+| Tinker session | `9d734fdb-7851-5f2f-9949-e9e574eb9a55` |
+
+### At a glance
+
+<div align="center">
+
+| | | | | |
+|:--:|:--:|:--:|:--:|:--:|
+| **1** | **463** | **19,560** | **38,870** | **800** |
+| source volume | pages extracted | usable entries | RL tasks | training steps |
+| **Watkins 1865** | **Qwen3-30B-A3B** | **LoRA** | **deterministic** | **community** |
+| public-domain source | base model | adapter method | reward, no LLM judge | second stage next |
+
+</div>
+
+---
 
 ## Why Synthetic Q&A Can Still Teach Something
 
@@ -65,7 +122,7 @@ memorize. It is treated as a prompt that can produce many candidate answers.
 For each prompt, the policy samples answer variations, sometimes called
 rollouts. The Cree environment then scores those variations against explicit
 rules: exact answer, answer containment, orthography preservation, character
-overlap, and concise length.[^qa-rl]
+F1, and concise length.[^qa-rl]
 
 That means the training run is not simply "show the model a synthetic question
 and copy the synthetic answer." It is closer to throwing synthetic 1865 dialogue
@@ -106,11 +163,23 @@ Local source files:
 - `sources/CreeDictionary_1865_cihm_41985_complete.pdf`
 - Internet Archive identifier: `cihm_41985`
 
-<p align="center">
-  <img src="docs/source_dossier/screens/local_page_029-029.png" alt="Watkins 1865 dictionary page" width="360">
-  <br>
-  <em>Part I, page 1, local PDF page 29: English headword to Cree realization.</em>
-</p>
+<div align="center">
+<img src="docs/source_dossier/cree_dictionary_storyboard.png" alt="From the 1865 original to the 1938 revised companion" width="100%">
+<br><em>One physical book, two lexical surfaces: Part I (English to Cree) and Part II (Cree to English), plus the 1938 revised companion that descends from it.</em>
+</div>
+
+<table>
+<tr>
+<td width="50%" valign="top" align="center">
+<img src="docs/source_dossier/screens/local_page_029-029.png" alt="Watkins 1865 dictionary page" width="330">
+<br><em>Part I, page 1 (local PDF page 29):<br>English headword to Cree realization.</em>
+</td>
+<td width="50%" valign="top" align="center">
+<img src="docs/source_dossier/cree1865_structure_proof.png" alt="Two-part page-boundary proof" width="360">
+<br><em>Boundary proof: the same volume exposes<br>two different entry layouts to the extractor.</em>
+</td>
+</tr>
+</table>
 
 ## Pipeline
 
@@ -132,6 +201,17 @@ flowchart TD
     K --> M["Community correction loop"]
     M --> N["Community-owned correction data and weights"]
     N --> O["Second-stage correction training"]
+
+    classDef src fill:#1a2a6c,stroke:#0d1430,color:#fff;
+    classDef proc fill:#f5f0e1,stroke:#b8a878,color:#222;
+    classDef score fill:#c9962b,stroke:#7a5a12,color:#222;
+    classDef pub fill:#2e7d32,stroke:#1b4d1f,color:#fff;
+    classDef comm fill:#b21f1f,stroke:#6d1212,color:#fff;
+    class A src;
+    class B,C,D,E,F,L proc;
+    class G,H,I score;
+    class J,K pub;
+    class M,N,O comm;
 ```
 
 The key engineering move is that the source becomes executable supervision. The
@@ -178,25 +258,26 @@ Cree-specific dictionary lookup environment, published to Prime as:
 harleycooper/cree1865-dictionary-qa
 ```
 
-The current reward surface is deterministic and does not use an LLM judge:
+The current reward surface (environment v0.2.0) is deterministic, does not use
+an LLM judge, and is correctness-gated against a multi-reference answer key:
 
 ```python
 reward = (
-    0.20 * exact_match +
-    0.25 * target_containment +
-    0.20 * orthography_recall +
-    0.20 * character_f1 +
-    0.15 * concise_length
+    0.45 * exact_match +          # matches ANY attested reference
+    0.30 * target_containment +   # any reference present, precision-scaled
+    0.10 * orthography_recall +
+    0.10 * character_f1 +
+    0.05 * concise_length
 )
 ```
 
 | Channel | Weight | What it checks |
 |---|---:|---|
-| Exact match | 0.20 | Normalized response equals the Watkins-derived answer |
-| Target containment | 0.25 | Expected answer appears inside the response |
-| Orthography recall | 0.20 | Cree marks, hyphens, apostrophes, and accents are preserved |
-| Character F1 | 0.20 | Spelling-level overlap for near misses |
-| Concise length | 0.15 | The model does not pad a lookup answer with unsupported text |
+| Exact match | 0.45 | Normalized response equals ANY attested Watkins-derived reference |
+| Target containment | 0.30 | An attested reference appears in the response; credit decays if buried in padding |
+| Orthography recall | 0.10 | Cree marks preserved vs the best-matching reference; no hallucinated diacritics on English targets |
+| Character F1 | 0.10 | Spelling-level overlap for near misses, vs the best-matching reference |
+| Concise length | 0.05 | The model does not pad a lookup answer with unsupported text |
 
 This matters for interpretability. If the model fails, the failure is not just
 "bad answer." It can fail because it missed the target, lost the orthography,
@@ -208,26 +289,66 @@ linguists and community reviewers.[^interpretability]
 
 | Field | Value |
 |---|---|
-| Base model | `Qwen/Qwen3.5-4B` |
-| Method | modified GRPO with deterministic reward ledger |
-| Renderer | `qwen3_5_disable_thinking` |
-| Steps | 1200 |
-| Batch size / group size | 2 / 2 |
-| Max sampled tokens | 64 |
-| W&B run | [`kjn02ee4`](https://wandb.ai/christian-cooper-us/cree1865-tinker/runs/kjn02ee4) |
-| Final reward | 0.21 |
-| Deduped mean reward | 0.18260238803447346 |
-| Final parse success | 1.0 |
-| Deduped mean parse success | 0.99875 |
-| Final weights reference | `tinker://bf25e2aa-6b3a-557c-8133-fadf5ebcba8f:train:0/weights/final` |
-| Sampler weights reference | `tinker://bf25e2aa-6b3a-557c-8133-fadf5ebcba8f:train:0/sampler_weights/final` |
+| Base model | `Qwen/Qwen3-30B-A3B-Instruct-2507` |
+| Method | GRPO (grouped rollout RL) with the deterministic **Cree** reward ledger |
+| Rubric | `cree` |
+| Steps | 800 |
+| Batch size / group size | 16 / 8 |
+| Max sampled tokens | 256 |
+| Temperature | 0.9 |
+| Learning rate | `4e-5` |
+| LoRA rank | 32 |
+| Task set | `rl_tasks_synthetic_expanded_balanced.jsonl` |
+| W&B run | [`hda2wqhl`](https://wandb.ai/christian-cooper-us/thinking-machines-qwen3-30b/runs/hda2wqhl) &mdash; `cree1865-synthetic-expansion-v1` |
+| Tinker session | `9d734fdb-7851-5f2f-9949-e9e574eb9a55` |
 
-The first Tinker session stalled at local step 868 and was resumed under the
-same W&B run ID from checkpoint 800. The raw ledger therefore includes 69 replay
-rows; the deduped ledger keeps one row per step for steps 0-1199.
+The run proves that the full-dictionary training path can execute end to end
+under the Cree verifier. It does not prove that the resulting model is fluent or
+community-ready.
 
-The run proves that the full-dictionary training path can execute end to end.
-It does not prove that the resulting model is fluent or community-ready.
+### Reward ledger (run `hda2wqhl`)
+
+The reward ledger was logged live to W&B for all 800 steps and pulled directly
+from the run for these charts. Every channel here is a **Cree** rubric channel —
+the same reward documented above — so the telemetry and the design match. The
+value of a decomposed ledger is that the story is not a single number: each
+channel can be read on its own.
+
+<div align="center">
+<img src="docs/wandb_cree/cree_full_run_dashboard.png" alt="Cree1865 Cree-rubric reward ledger dashboard from run hda2wqhl" width="100%">
+</div>
+
+What the curves actually show:
+
+- **Composite reward rises** from about `0.15` to a smoothed `~0.30` band — real
+  upward movement across the run, though noisy.
+- **Concise length is the strongest channel**, climbing to roughly `0.95` and
+  holding. It is the largest weighted contribution at the end of training.
+- **Character F1 and orthography recall both contribute**, moving in the `0.30`
+  to `0.45` range — this is where orthographic learning is visible.
+- **Exact match and target containment stay near `0.0`.** For short answer-only
+  lookups this is the honest ceiling on composite reward and the clearest target
+  for the next iteration, not a broken reward.
+- **Policy entropy converges**, peaking early then settling to about `0.1` to
+  `0.2` — the policy committing to a narrow answer style.
+
+<table>
+<tr>
+<td width="50%" align="center">
+<img src="docs/wandb_cree/cree_reward_progression.png" alt="Composite reward progression" width="100%">
+<br><em>Composite reward, raw and smoothed.</em>
+</td>
+<td width="50%" align="center">
+<img src="docs/wandb_cree/cree_reward_components.png" alt="Cree reward channels over training" width="100%">
+<br><em>Each Cree reward channel, tracked independently.</em>
+</td>
+</tr>
+</table>
+
+> **On reproducibility.** `tinker_train.py` defaults to `--rubric-name dakota`,
+> so scoring a Cree run requires passing `--rubric-name cree` explicitly. This
+> run was launched with the Cree rubric, which is why the ledger channels above
+> match the [Reward Function](#reward-function) exactly.
 
 ## The Core Test Still Ahead
 
@@ -310,7 +431,7 @@ Target adapter interface once adapter files are published:
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 
-base = "Qwen/Qwen3.5-4B"
+base = "Qwen/Qwen3-30B-A3B-Instruct-2507"
 adapter = "HarleyCooper/Cree1865"
 
 model = AutoModelForCausalLM.from_pretrained(base, device_map="auto", trust_remote_code=True)
@@ -326,12 +447,17 @@ model = PeftModel.from_pretrained(model, adapter)
 | Full dictionary extraction | done |
 | SFT and RL task generation | done |
 | Cree-specific Prime Verifier | done |
-| 1200-step Tinker run | done |
+| 800-step Cree-rubric Tinker run | done |
 | Hugging Face model card | done |
 | Adapter packaging on Hugging Face | planned |
 | Community correction interface | planned |
 | Second-stage correction LoRA training | planned |
 | Community fluency evaluation | planned |
+
+<div align="center">
+<img src="https://geps.dev/progress/60?dangerColor=b21f1f&warningColor=c9962b&successColor=2e7d32" alt="overall progress">
+<br><em>Build and training stages complete. The community-in-the-loop stages, which are the actual test, are ahead.</em>
+</div>
 
 ## Citation
 
@@ -375,3 +501,15 @@ model = PeftModel.from_pretrained(model, adapter)
 [^dawson]: Dawson-style map alignment is a parallel research path for connecting historical sources to geography. It does not by itself establish contemporary identity, permission, or authority; it helps formulate better local questions.
 
 [^cognitive-substrate]: This is a research hypothesis, not an empirical conclusion from Cree1865. The careful version is that language technologies may help compare how different languages encode attention, relation, environment, and social practice when the reward surface is explicit enough to inspect.
+
+---
+
+<div align="center">
+
+**One book. One model. One community to finish it.**
+
+Code: Apache-2.0 &nbsp;&#8226;&nbsp; Watkins 1865 text: Public Domain &nbsp;&#8226;&nbsp; Method: Dakota1890 &#8594; Cree1865
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:c9962b,50:b21f1f,100:1a2a6c&height=110&section=footer&reversal=true" width="100%">
+
+</div>

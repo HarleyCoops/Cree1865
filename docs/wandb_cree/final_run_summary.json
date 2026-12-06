@@ -1,0 +1,46 @@
+{
+  "env/all/ledger/reward_scalar": {
+    "first": 0.153,
+    "last": 0.1692,
+    "min": 0.1006,
+    "max": 0.7278
+  },
+  "env/all/ledger/char_f1_raw": {
+    "first": 0.2376,
+    "last": 0.1222,
+    "min": 0,
+    "max": 0.9205
+  },
+  "env/all/ledger/orthography_raw": {
+    "first": 0.0781,
+    "last": 0,
+    "min": 0,
+    "max": 1
+  },
+  "env/all/ledger/length_raw": {
+    "first": 0.5988,
+    "last": 0.965,
+    "min": 0.4292,
+    "max": 1
+  },
+  "env/all/ledger/exact_raw": {
+    "first": 0,
+    "last": 0,
+    "min": 0,
+    "max": 0.875
+  },
+  "env/all/ledger/target_containment_raw": {
+    "first": 0,
+    "last": 0,
+    "min": 0,
+    "max": 1
+  },
+  "optim/entropy": {
+    "first": 0.673,
+    "last": 0.107,
+    "min": 0.0,
+    "max": 1.5841
+  },
+  "steps_logged": 400,
+  "last_step": 798
+}

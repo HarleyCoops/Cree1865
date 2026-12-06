@@ -105,3 +105,10 @@ visualizations/cree3d/artifacts/
 # Explicitly ignore the specific large files that caused issues
 wandb_analysis/published/*.tar.gz
 Qwen3-30B-ThinkingMachines-Dakota1890/*.tar.gz
+
+# Credential files and generated large JSONL / W&B dumps (published to HF Hub instead)
+*gitcredentials*
+docs/wandb_cree/history_raw.json
+dakota_rl_training/datasets/cree_fluency_tasks_complete.jsonl
+dakota_rl_training/datasets/cree_fluency_tasks_train.jsonl
+dakota_rl_training/datasets/cree_fluency_tasks_eval.jsonl

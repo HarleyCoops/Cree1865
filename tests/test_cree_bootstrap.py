@@ -10,6 +10,8 @@ from dakota_extraction.datasets.cree_training_dataset_builder import CreeTrainin
 from dakota_extraction.datasets.cree_task_generator import NormalizedCreeEntry, build_rl_tasks
 from dakota_extraction.profiles.cree1865 import CREE1865_PROFILE
 from dakota_extraction.tools.pdf_ingest import render_pdf_pages
+from scripts.rl.organize_grammar_for_rl import RLTrainingRule, extract_interlinear_examples, organize_by_category
+from scripts.cree.run_cree_pipeline import _resolve_grammar_pages
 
 
 def _write_extraction(path: Path, page_number: int, entries: list[dict[str, object]]) -> None:
@@ -25,6 +27,7 @@ def _write_extraction(path: Path, page_number: int, entries: list[dict[str, obje
 
 
 def test_cree_profile_boundaries_are_pinned() -> None:
+    assert CREE1865_PROFILE.grammar_start_pdf_page == 7
     assert CREE1865_PROFILE.front_matter_end_pdf_page == 28
     assert CREE1865_PROFILE.dictionary_start_pdf_page == 29
     assert CREE1865_PROFILE.reverse_dictionary_transition_pdf_page == 211
@@ -32,6 +35,72 @@ def test_cree_profile_boundaries_are_pinned() -> None:
     assert CREE1865_PROFILE.reverse_dictionary_transition_printed_page == 183
     assert CREE1865_PROFILE.reverse_dictionary_start_printed_page == 184
     assert CREE1865_PROFILE.dictionary_direction == "english_to_cree"
+
+
+def test_cree_grammar_default_uses_full_front_matter_not_samples() -> None:
+    pages = _resolve_grammar_pages(
+        explicit_pages=None,
+        start_page=None,
+        end_page=None,
+        sample=False,
+    )
+
+    assert pages == list(range(7, 29))
+    assert pages != list(CREE1865_PROFILE.sample_front_matter_pages)
+
+
+def test_cree_grammar_sample_mode_keeps_smoke_pages() -> None:
+    pages = _resolve_grammar_pages(
+        explicit_pages=None,
+        start_page=None,
+        end_page=None,
+        sample=True,
+    )
+
+    assert pages == list(CREE1865_PROFILE.sample_front_matter_pages)
+
+
+def test_cree_interlinear_examples_ignore_null_word_glosses() -> None:
+    rules = extract_interlinear_examples(
+        {
+            "text_id": "cree_null_gloss",
+            "cree_text": "waskuhikun",
+            "word_glosses": [None, "house"],
+            "english_translation": "house",
+            "confidence": 0.8,
+        },
+        page_number=17,
+    )
+
+    assert len(rules) == 1
+    assert rules[0].positive_examples[0]["gloss"] == "house"
+
+
+def test_cree_rule_set_descriptions_are_not_dakota_labeled() -> None:
+    rule_sets = organize_by_category(
+        [
+            RLTrainingRule(
+                rule_id="cree_rule",
+                rule_type="morphology",
+                rule_name="Cree suffix rule",
+                rule_description="A Cree suffix attaches to a noun.",
+                dakota_pattern="{noun} + is",
+                english_explanation="Cree diminutive formation.",
+                positive_examples=[],
+                negative_examples=[],
+                verification_pattern="{noun} + is",
+                source_pages=[24],
+                confidence=0.8,
+                difficulty="easy",
+                constraints="",
+                linguistic_notes="",
+            )
+        ],
+        language_name="Cree",
+    )
+
+    assert "Cree grammar" in rule_sets["morphology"].description
+    assert "Dakota" not in rule_sets["morphology"].description
 
 
 def test_pdf_ingest_renders_selected_pages(tmp_path: Path) -> None:

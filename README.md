@@ -1,6 +1,14 @@
 # Cree1865
 
-> **Completed training run:** `cree1865-synthetic-expansion-v1` launched on
+> **Bold thesis:** Cree1865 tests whether a single historical language volume can bootstrap a bounded, inspectable model that becomes **fluent to the dictionary**, then is turned over for community correction, governance, and second-stage training.[^dictionary-fluency]
+
+The purpose of Cree1865 is not to claim that a model trained from Watkins 1865 is fluent modern Cree. The purpose is narrower and more useful: push the model as far as the source can honestly support. That means learning the dictionary's word choices, spelling conventions, examples, variants, and extracted grammar rules well enough to compose short source-bounded utterances instead of merely answering lookup questions. Once the model reaches that bounded "dictionary fluency" stage, the next step is not more archival self-confidence. The next step is community correction: prompt, model answer, speaker correction, and explanation become the real second-stage training set.[^community-handoff]
+
+This is why the synthetic text matters. The dictionary contains the ground-truth anchors, but not enough conversational surface by itself. Synthetic Q&A and dictionary-grounded composition tasks expand those anchors into many controlled prompts: ask the same lexical fact in different ways, combine known Cree forms into short utterances, repair bad synthetic phrases, and score the outputs against rule IDs and required word choices. The fluency target is therefore **not unrestricted fluency**. It is measurable, source-bounded fluency to the dictionary, designed to become useful enough for people to correct.[^one-percent]
+
+> **Current grammar run:** `cree1865-grammar-only-800step-v1` is the active rule-learning run. The next run target added in this repo is `cree1865-dictionary-grounded-fluency-v1`, which uses the new `cree_fluency` rubric and 38,868 dictionary-grounded composition/repair tasks.
+
+> **Prior training run:** `cree1865-synthetic-expansion-v1` launched on
 > 2026-06-26 with the Cree-specific rubric, expanded synthetic Q&A prompts,
 > `Qwen/Qwen3-30B-A3B-Instruct-2507`, `batch-size 16`, `group-size 8`, and
 > `max-steps 800`. Inspect the run on
@@ -44,8 +52,10 @@ make the model fluent by its own standards?[^community-test]
 | Artifact | Status |
 |---|---|
 | GitHub repository | `HarleyCoops/Cree1865` |
+| Hugging Face dataset suite | [`HarleyCooper/cree1865-watkins-dictionary-qa`](https://huggingface.co/datasets/HarleyCooper/cree1865-watkins-dictionary-qa) (`rl_tasks`, `sft`, `qa_pairs`, `fluency_tasks`, `grammar_tasks`, `synthetic_expanded_eval`) |
 | Hugging Face model card | [`HarleyCooper/Cree1865`](https://huggingface.co/HarleyCooper/Cree1865) |
-| Prime Verifier environment | `harleycooper/cree1865-dictionary-qa` v0.1.2 |
+| Prime Verifier environment | `harleycooper/cree1865-dictionary-qa` v0.2.0 |
+| Companion post-training line | [`HarleyCoops/Dakota1890`](https://github.com/HarleyCoops/Dakota1890) ([`TRILLIUM_POST_TRAINING_BRIEF.md`](https://github.com/HarleyCoops/Dakota1890/blob/main/docs/TRILLIUM_POST_TRAINING_BRIEF.md)) |
 | Live W&B training run | [`hda2wqhl`](https://wandb.ai/christian-cooper-us/thinking-machines-qwen3-30b/runs/hda2wqhl) |
 | Hugging Face inference Space | [`HarleyCooper/Cree1865-Tinker-Inference`](https://huggingface.co/spaces/HarleyCooper/Cree1865-Tinker-Inference) |
 | Explained W&B dashboard | [`Cree1865 Synthetic Expansion V1 Explained Dashboard`](https://wandb.ai/christian-cooper-us/thinking-machines-qwen3-30b/reports/Cree1865-Synthetic-Expansion-V1-Explained-Dashboard--VmlldzoxNzM1MDY2MQ==) |
@@ -64,6 +74,14 @@ source text. A dictionary entry is not just a word pair. It contains direction,
 orthography, glosses, examples, variants, usage notes, and implied contrasts.
 The Q&A generator turns those relationships into thousands of trainable
 prompts.[^synthetic-surface]
+
+The new dictionary-grounded fluency stage extends that idea without pretending
+that synthetic text is community speech. It asks the model to compose and repair
+short utterances using required dictionary forms and attached grammar-rule
+context. The verifier rewards lexical grounding, semantic fidelity to the
+synthetic target, rule/pattern satisfaction, composition quality, and avoidance
+of unsupported forms. In other words, the model is being trained to be fluent
+inside the evidence we actually have, not to impersonate living Cree authority.
 
 In this setup, synthetic data is a bootstrap layer. It moves the base model
 closer to the target language space, close enough that a small LoRA update can
@@ -154,7 +172,9 @@ flowchart TD
     C --> D["Structured dictionary schema"]
     D --> E["Synthetic Q&A prompt bank"]
     D --> F["Dictionary and orthography rules"]
-    E --> G["Rollouts<br/>many answer variations"]
+    E --> P["Dictionary-grounded fluency tasks"]
+    F --> P
+    P --> G["Rollouts<br/>many answer variations"]
     F --> H["Environment scoring"]
     G --> H
     H --> I["Modified GRPO update"]
@@ -217,25 +237,32 @@ Cree-specific dictionary lookup environment, published to Prime as:
 harleycooper/cree1865-dictionary-qa
 ```
 
-The current reward surface is deterministic and does not use an LLM judge:
+The current reward surface (environment v0.2.0) is deterministic, does not use
+an LLM judge, and is correctness-gated against a multi-reference answer key:
+every attested translation for a task — primary form, standalone variants,
+sibling dictionary entries — counts as correct, not just one canonical string.
 
 ```python
 reward = (
-    0.20 * exact_match +
-    0.25 * target_containment +
-    0.20 * orthography_recall +
-    0.20 * character_f1 +
-    0.15 * concise_length
+    0.45 * exact_match +          # matches ANY attested reference
+    0.30 * target_containment +   # any reference present, precision-scaled
+    0.10 * orthography_recall +
+    0.10 * character_f1 +
+    0.05 * concise_length
 )
 ```
 
 | Channel | Weight | What it checks |
 |---|---:|---|
-| Exact match | 0.20 | Normalized response equals the Watkins-derived answer |
-| Target containment | 0.25 | Expected answer appears inside the response |
-| Orthography recall | 0.20 | Cree marks, hyphens, apostrophes, and accents are preserved |
-| Character F1 | 0.20 | Spelling-level overlap for near misses |
-| Concise length | 0.15 | The model does not pad a lookup answer with unsupported text |
+| Exact match | 0.45 | Normalized response equals ANY attested Watkins-derived reference |
+| Target containment | 0.30 | An attested reference appears in the response; credit decays if it is buried in padding, so dumping candidates does not pay |
+| Orthography recall | 0.10 | Cree marks preserved vs the best-matching reference; when the target is English, no hallucinated diacritics |
+| Character F1 | 0.10 | Spelling-level overlap for near misses, vs the best-matching reference |
+| Concise length | 0.05 | The model does not pad a lookup answer with unsupported text |
+
+Correctness channels carry 0.75 of the reward; similarity shaping caps at
+0.25, so a wrong answer can no longer score well by imitating surface features
+(the v0.1.x rubric allowed up to 0.55 without a correct translation).
 
 <p align="center">
   <img src="docs/story/orthography_macro.png" alt="Three-panel macro of Cree diacritical marks from 1865 letterpress" width="640">
@@ -428,7 +455,11 @@ model = PeftModel.from_pretrained(model, adapter)
 | SFT and RL task generation | done |
 | Cree-specific Prime Verifier | done |
 | Synthetic expansion dataset | done |
-| 800-step synthetic-expansion Tinker run | running |
+| 800-step synthetic-expansion Tinker run | completed |
+| 800-step grammar-only Tinker run | running |
+| Dictionary-grounded fluency rubric | done |
+| Dictionary-grounded fluency task dataset | done |
+| Dictionary-grounded fluency Tinker run | ready |
 | Hugging Face model card | live-run update |
 | Adapter packaging on Hugging Face | planned |
 | Community correction interface | planned |
@@ -451,6 +482,12 @@ model = PeftModel.from_pretrained(model, adapter)
 ## Footnotes
 
 [^single-volume]: "Enough" means enough to create a first runnable model and correction loop, not enough to replace fluent speakers or contemporary community authority.
+
+[^dictionary-fluency]: "Fluent to the dictionary" means the model can operate coherently inside the lexical and grammatical evidence available in Watkins 1865. It does not mean fluent in contemporary Cree, fluent across Cree dialects, or validated by a Cree-speaking community.
+
+[^community-handoff]: The intended handoff is technical and governance-oriented: the community receives a bounded model, its prompts, its failures, and its correction data path. Community speakers decide what counts as better language behavior.
+
+[^one-percent]: "Only 1% of the work" is a caution about scope, not a measured percentage. The archival bootstrap can create a starting model and inspection surface; community correction, governance, evaluation, and retraining are the much larger body of work.
 
 [^published-artifact]: "Published model artifact" refers to the public Hugging Face repository and model card for `HarleyCooper/Cree1865`, plus the Prime Verifier environment and live Tinker/W&B training record. The Hugging Face repo currently contains the card metadata; final adapter packaging remains a roadmap item.
 

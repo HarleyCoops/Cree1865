@@ -1,0 +1,805 @@
+[
+  {
+    "id": "ORTH-001_identify_pattern_001",
+    "task_id": "ORTH-001_identify_pattern_001",
+    "prompt": "Identify the Cree grammatical pattern in this rule.\n\nRule: Double consonants are avoided as much as possible in the standardized orthography adopted by the author.\nExamples: nipaw, usine",
+    "question": "Identify the Cree grammatical pattern in this rule.\n\nRule: Double consonants are avoided as much as possible in the standardized orthography adopted by the author.\nExamples: nipaw, usine",
+    "answer": "CC -> C (where CC is a geminate consonant pair)",
+    "task_type": "identify_pattern",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "identify_pattern",
+      "rule_id": "ORTH-001",
+      "rule_type": "orthography",
+      "rule_name": "Avoid Double Consonants",
+      "pattern": "CC -> C (where CC is a geminate consonant pair)",
+      "verification_pattern": "Given a Cree word with a double consonant, the standardized form should reduce it to a single consonant | Compare St. Mark and St. John forms: 'nippaw' (Mark) vs 'nipaw' (John) — 'nipaw' is the preferred standardized form",
+      "required_affixes": [],
+      "special_chars": [
+        "'",
+        "-",
+        "—"
+      ],
+      "difficulty": "easy",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "CC -> C (where CC is a geminate consonant pair)",
+        "Given a Cree word with a double consonant, the standardized form should reduce it to a single consonant | Compare St. Mark and St. John forms: 'nippaw' (Mark) vs 'nipaw' (John) — 'nipaw' is the preferred standardized form",
+        "Double consonants are avoided as much as possible in the standardized orthography adopted by the author."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "ORTH-001",
+      "rule_type": "orthography",
+      "source_pages": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "ORTH-001_orthography_010",
+    "task_id": "ORTH-001_orthography_010",
+    "prompt": "Analyze this Cree orthography example under the grammar rule.\n\nRule: Double consonants are avoided as much as possible in the standardized orthography adopted by the author.\nPattern: CC -> C (where CC is a geminate consonant pair)\nCree example: nipaw\n\nGive the rule-supported analysis or gloss.",
+    "question": "Analyze this Cree orthography example under the grammar rule.\n\nRule: Double consonants are avoided as much as possible in the standardized orthography adopted by the author.\nPattern: CC -> C (where CC is a geminate consonant pair)\nCree example: nipaw\n\nGive the rule-supported analysis or gloss.",
+    "answer": "nipaw = he sleeps. Geminate /pp/ reduced to single /p/",
+    "task_type": "orthography",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "orthography",
+      "rule_id": "ORTH-001",
+      "rule_type": "orthography",
+      "rule_name": "Avoid Double Consonants",
+      "pattern": "CC -> C (where CC is a geminate consonant pair)",
+      "verification_pattern": "Given a Cree word with a double consonant, the standardized form should reduce it to a single consonant | Compare St. Mark and St. John forms: 'nippaw' (Mark) vs 'nipaw' (John) — 'nipaw' is the preferred standardized form",
+      "required_affixes": [],
+      "special_chars": [
+        "'",
+        "-",
+        "—"
+      ],
+      "difficulty": "easy",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "CC -> C (where CC is a geminate consonant pair)",
+        "Given a Cree word with a double consonant, the standardized form should reduce it to a single consonant | Compare St. Mark and St. John forms: 'nippaw' (Mark) vs 'nipaw' (John) — 'nipaw' is the preferred standardized form",
+        "Double consonants are avoided as much as possible in the standardized orthography adopted by the author."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "ORTH-001",
+      "rule_type": "orthography",
+      "source_pages": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "ORTH-001_orthography_011",
+    "task_id": "ORTH-001_orthography_011",
+    "prompt": "Analyze this Cree orthography example under the grammar rule.\n\nRule: Double consonants are avoided as much as possible in the standardized orthography adopted by the author.\nPattern: CC -> C (where CC is a geminate consonant pair)\nCree example: usine\n\nGive the rule-supported analysis or gloss.",
+    "question": "Analyze this Cree orthography example under the grammar rule.\n\nRule: Double consonants are avoided as much as possible in the standardized orthography adopted by the author.\nPattern: CC -> C (where CC is a geminate consonant pair)\nCree example: usine\n\nGive the rule-supported analysis or gloss.",
+    "answer": "usine = a stone. Geminate /ss/ reduced to single /s/",
+    "task_type": "orthography",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "orthography",
+      "rule_id": "ORTH-001",
+      "rule_type": "orthography",
+      "rule_name": "Avoid Double Consonants",
+      "pattern": "CC -> C (where CC is a geminate consonant pair)",
+      "verification_pattern": "Given a Cree word with a double consonant, the standardized form should reduce it to a single consonant | Compare St. Mark and St. John forms: 'nippaw' (Mark) vs 'nipaw' (John) — 'nipaw' is the preferred standardized form",
+      "required_affixes": [],
+      "special_chars": [
+        "'",
+        "-",
+        "—"
+      ],
+      "difficulty": "easy",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "CC -> C (where CC is a geminate consonant pair)",
+        "Given a Cree word with a double consonant, the standardized form should reduce it to a single consonant | Compare St. Mark and St. John forms: 'nippaw' (Mark) vs 'nipaw' (John) — 'nipaw' is the preferred standardized form",
+        "Double consonants are avoided as much as possible in the standardized orthography adopted by the author."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "ORTH-001",
+      "rule_type": "orthography",
+      "source_pages": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "ORTH-002_identify_pattern_001",
+    "task_id": "ORTH-002_identify_pattern_001",
+    "prompt": "Identify the Cree grammatical pattern in this rule.\n\nRule: The letter 't' is omitted before 'ch' in the standardized orthography.\nExamples:",
+    "question": "Identify the Cree grammatical pattern in this rule.\n\nRule: The letter 't' is omitted before 'ch' in the standardized orthography.\nExamples:",
+    "answer": "tch -> ch",
+    "task_type": "identify_pattern",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "identify_pattern",
+      "rule_id": "ORTH-002",
+      "rule_type": "orthography",
+      "rule_name": "Omit Letter t Before ch",
+      "pattern": "tch -> ch",
+      "verification_pattern": "Any Cree word containing 'tch' should be rendered as 'ch' in the standardized form | Verifiable by scanning word lists for 'tch' sequences and confirming reduction",
+      "required_affixes": [],
+      "special_chars": [
+        "'",
+        "-"
+      ],
+      "difficulty": "easy",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "tch -> ch",
+        "Any Cree word containing 'tch' should be rendered as 'ch' in the standardized form | Verifiable by scanning word lists for 'tch' sequences and confirming reduction",
+        "The letter 't' is omitted before 'ch' in the standardized orthography."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "ORTH-002",
+      "rule_type": "orthography",
+      "source_pages": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "ORTH-002_orthography_010",
+    "task_id": "ORTH-002_orthography_010",
+    "prompt": "Analyze this Cree orthography rule.\n\nRule: The letter 't' is omitted before 'ch' in the standardized orthography.\nPattern: tch -> ch\nVerification: Any Cree word containing 'tch' should be rendered as 'ch' in the standardized form | Verifiable by scanning word lists for 'tch' sequences and confirming reduction\n\nState the rule-supported analysis.",
+    "question": "Analyze this Cree orthography rule.\n\nRule: The letter 't' is omitted before 'ch' in the standardized orthography.\nPattern: tch -> ch\nVerification: Any Cree word containing 'tch' should be rendered as 'ch' in the standardized form | Verifiable by scanning word lists for 'tch' sequences and confirming reduction\n\nState the rule-supported analysis.",
+    "answer": "The letter 't' is omitted before 'ch' in the standardized orthography.",
+    "task_type": "orthography",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "orthography",
+      "rule_id": "ORTH-002",
+      "rule_type": "orthography",
+      "rule_name": "Omit Letter t Before ch",
+      "pattern": "tch -> ch",
+      "verification_pattern": "Any Cree word containing 'tch' should be rendered as 'ch' in the standardized form | Verifiable by scanning word lists for 'tch' sequences and confirming reduction",
+      "required_affixes": [],
+      "special_chars": [
+        "'",
+        "-"
+      ],
+      "difficulty": "easy",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "tch -> ch",
+        "Any Cree word containing 'tch' should be rendered as 'ch' in the standardized form | Verifiable by scanning word lists for 'tch' sequences and confirming reduction",
+        "The letter 't' is omitted before 'ch' in the standardized orthography."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "ORTH-002",
+      "rule_type": "orthography",
+      "source_pages": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "ORTH-003_identify_pattern_001",
+    "task_id": "ORTH-003_identify_pattern_001",
+    "prompt": "Identify the Cree grammatical pattern in this rule.\n\nRule: A systematic distinction is introduced between 'o' and 'oo' to represent different vowel qualities or lengths consistently across the orthography.\nExamples: sikoo",
+    "question": "Identify the Cree grammatical pattern in this rule.\n\nRule: A systematic distinction is introduced between 'o' and 'oo' to represent different vowel qualities or lengths consistently across the orthography.\nExamples: sikoo",
+    "answer": "vowel length/quality distinction: o (short/lax) vs oo (long/tense)",
+    "task_type": "identify_pattern",
+    "difficulty": "medium",
+    "info": {
+      "task_type": "identify_pattern",
+      "rule_id": "ORTH-003",
+      "rule_type": "orthography",
+      "rule_name": "Uniform Use of o and oo",
+      "pattern": "vowel length/quality distinction: o (short/lax) vs oo (long/tense)",
+      "verification_pattern": "Given a Cree word, 'oo' should consistently represent the long or tense vowel and 'o' the short or lax vowel | Compare: 'séekoo' (Mark) vs 'sikoo' (John) — suggests 'oo' encodes a vowel quality present in 'séekoo' that 'sikoo' simplifies",
+      "required_affixes": [],
+      "special_chars": [
+        "'",
+        "é",
+        "—"
+      ],
+      "difficulty": "medium",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "vowel length/quality distinction: o (short/lax) vs oo (long/tense)",
+        "Given a Cree word, 'oo' should consistently represent the long or tense vowel and 'o' the short or lax vowel | Compare: 'séekoo' (Mark) vs 'sikoo' (John) — suggests 'oo' encodes a vowel quality present in 'séekoo' that 'sikoo' simplifies",
+        "A systematic distinction is introduced between 'o' and 'oo' to represent different vowel qualities or lengths consistently across the orthography."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "ORTH-003",
+      "rule_type": "orthography",
+      "source_pages": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "ORTH-003_orthography_010",
+    "task_id": "ORTH-003_orthography_010",
+    "prompt": "Analyze this Cree orthography example under the grammar rule.\n\nRule: A systematic distinction is introduced between 'o' and 'oo' to represent different vowel qualities or lengths consistently across the orthography.\nPattern: vowel length/quality distinction: o (short/lax) vs oo (long/tense)\nCree example: sikoo\n\nGive the rule-supported analysis or gloss.",
+    "question": "Analyze this Cree orthography example under the grammar rule.\n\nRule: A systematic distinction is introduced between 'o' and 'oo' to represent different vowel qualities or lengths consistently across the orthography.\nPattern: vowel length/quality distinction: o (short/lax) vs oo (long/tense)\nCree example: sikoo\n\nGive the rule-supported analysis or gloss.",
+    "answer": "sikoo = he spits. Accent mark on 'é' dropped; 'ee' collapsed to 'i'; trailing 'oo' retained",
+    "task_type": "orthography",
+    "difficulty": "medium",
+    "info": {
+      "task_type": "orthography",
+      "rule_id": "ORTH-003",
+      "rule_type": "orthography",
+      "rule_name": "Uniform Use of o and oo",
+      "pattern": "vowel length/quality distinction: o (short/lax) vs oo (long/tense)",
+      "verification_pattern": "Given a Cree word, 'oo' should consistently represent the long or tense vowel and 'o' the short or lax vowel | Compare: 'séekoo' (Mark) vs 'sikoo' (John) — suggests 'oo' encodes a vowel quality present in 'séekoo' that 'sikoo' simplifies",
+      "required_affixes": [],
+      "special_chars": [
+        "'",
+        "é",
+        "—"
+      ],
+      "difficulty": "medium",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "vowel length/quality distinction: o (short/lax) vs oo (long/tense)",
+        "Given a Cree word, 'oo' should consistently represent the long or tense vowel and 'o' the short or lax vowel | Compare: 'séekoo' (Mark) vs 'sikoo' (John) — suggests 'oo' encodes a vowel quality present in 'séekoo' that 'sikoo' simplifies",
+        "A systematic distinction is introduced between 'o' and 'oo' to represent different vowel qualities or lengths consistently across the orthography."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "ORTH-003",
+      "rule_type": "orthography",
+      "source_pages": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "ORTH-004_identify_pattern_001",
+    "task_id": "ORTH-004_identify_pattern_001",
+    "prompt": "Identify the Cree grammatical pattern in this rule.\n\nRule: The double vowel 'ee' is replaced in the standardized orthography, likely by a single 'e' or by 'i' depending on phonological context.\nExamples: sikoo",
+    "question": "Identify the Cree grammatical pattern in this rule.\n\nRule: The double vowel 'ee' is replaced in the standardized orthography, likely by a single 'e' or by 'i' depending on phonological context.\nExamples: sikoo",
+    "answer": "ee -> e or i",
+    "task_type": "identify_pattern",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "identify_pattern",
+      "rule_id": "ORTH-004",
+      "rule_type": "orthography",
+      "rule_name": "Disuse of Double e",
+      "pattern": "ee -> e or i",
+      "verification_pattern": "A word spelled with 'ee' in an older source should appear without 'ee' in the standardized form | Example: 'séekoo' contains 'ee'; standardized 'sikoo' replaces it with 'i'",
+      "required_affixes": [],
+      "special_chars": [
+        "'",
+        "-",
+        "é"
+      ],
+      "difficulty": "easy",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "ee -> e or i",
+        "A word spelled with 'ee' in an older source should appear without 'ee' in the standardized form | Example: 'séekoo' contains 'ee'; standardized 'sikoo' replaces it with 'i'",
+        "The double vowel 'ee' is replaced in the standardized orthography, likely by a single 'e' or by 'i' depending on phonological context."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "ORTH-004",
+      "rule_type": "orthography",
+      "source_pages": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "ORTH-004_orthography_010",
+    "task_id": "ORTH-004_orthography_010",
+    "prompt": "Analyze this Cree orthography example under the grammar rule.\n\nRule: The double vowel 'ee' is replaced in the standardized orthography, likely by a single 'e' or by 'i' depending on phonological context.\nPattern: ee -> e or i\nCree example: sikoo\n\nGive the rule-supported analysis or gloss.",
+    "question": "Analyze this Cree orthography example under the grammar rule.\n\nRule: The double vowel 'ee' is replaced in the standardized orthography, likely by a single 'e' or by 'i' depending on phonological context.\nPattern: ee -> e or i\nCree example: sikoo\n\nGive the rule-supported analysis or gloss.",
+    "answer": "sikoo = he spits. Double 'ee' (written 'ée') replaced by single 'i'",
+    "task_type": "orthography",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "orthography",
+      "rule_id": "ORTH-004",
+      "rule_type": "orthography",
+      "rule_name": "Disuse of Double e",
+      "pattern": "ee -> e or i",
+      "verification_pattern": "A word spelled with 'ee' in an older source should appear without 'ee' in the standardized form | Example: 'séekoo' contains 'ee'; standardized 'sikoo' replaces it with 'i'",
+      "required_affixes": [],
+      "special_chars": [
+        "'",
+        "-",
+        "é"
+      ],
+      "difficulty": "easy",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "ee -> e or i",
+        "A word spelled with 'ee' in an older source should appear without 'ee' in the standardized form | Example: 'séekoo' contains 'ee'; standardized 'sikoo' replaces it with 'i'",
+        "The double vowel 'ee' is replaced in the standardized orthography, likely by a single 'e' or by 'i' depending on phonological context."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "ORTH-004",
+      "rule_type": "orthography",
+      "source_pages": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "PHON-001_identify_pattern_001",
+    "task_id": "PHON-001_identify_pattern_001",
+    "prompt": "Identify the Cree grammatical pattern in this rule.\n\nRule: In the adopted orthographic system, every vowel and consonant is pronounced. There are no silent letters, except in rare cases requiring a diphthong.\nExamples:",
+    "question": "Identify the Cree grammatical pattern in this rule.\n\nRule: In the adopted orthographic system, every vowel and consonant is pronounced. There are no silent letters, except in rare cases requiring a diphthong.\nExamples:",
+    "answer": "Every grapheme in a Cree word corresponds to a pronounced phoneme.",
+    "task_type": "identify_pattern",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "identify_pattern",
+      "rule_id": "PHON-001",
+      "rule_type": "phonology",
+      "rule_name": "No Silent Letters",
+      "pattern": "Every grapheme in a Cree word corresponds to a pronounced phoneme.",
+      "verification_pattern": "Each letter in a Cree word must be assigned a phonetic value | No letter may be skipped in pronunciation",
+      "required_affixes": [],
+      "special_chars": [],
+      "difficulty": "easy",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "Every grapheme in a Cree word corresponds to a pronounced phoneme.",
+        "Each letter in a Cree word must be assigned a phonetic value | No letter may be skipped in pronunciation",
+        "In the adopted orthographic system, every vowel and consonant is pronounced. There are no silent letters, except in rare cases requiring a diphthong."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "PHON-001",
+      "rule_type": "phonology",
+      "source_pages": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "PHON-001_phonology_010",
+    "task_id": "PHON-001_phonology_010",
+    "prompt": "Analyze this Cree phonology rule.\n\nRule: In the adopted orthographic system, every vowel and consonant is pronounced. There are no silent letters, except in rare cases requiring a diphthong.\nPattern: Every grapheme in a Cree word corresponds to a pronounced phoneme.\nVerification: Each letter in a Cree word must be assigned a phonetic value | No letter may be skipped in pronunciation\n\nState the rule-supported analysis.",
+    "question": "Analyze this Cree phonology rule.\n\nRule: In the adopted orthographic system, every vowel and consonant is pronounced. There are no silent letters, except in rare cases requiring a diphthong.\nPattern: Every grapheme in a Cree word corresponds to a pronounced phoneme.\nVerification: Each letter in a Cree word must be assigned a phonetic value | No letter may be skipped in pronunciation\n\nState the rule-supported analysis.",
+    "answer": "In the adopted orthographic system, every vowel and consonant is pronounced. There are no silent letters, except in rare cases requiring a diphthong.",
+    "task_type": "phonology",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "phonology",
+      "rule_id": "PHON-001",
+      "rule_type": "phonology",
+      "rule_name": "No Silent Letters",
+      "pattern": "Every grapheme in a Cree word corresponds to a pronounced phoneme.",
+      "verification_pattern": "Each letter in a Cree word must be assigned a phonetic value | No letter may be skipped in pronunciation",
+      "required_affixes": [],
+      "special_chars": [],
+      "difficulty": "easy",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "Every grapheme in a Cree word corresponds to a pronounced phoneme.",
+        "Each letter in a Cree word must be assigned a phonetic value | No letter may be skipped in pronunciation",
+        "In the adopted orthographic system, every vowel and consonant is pronounced. There are no silent letters, except in rare cases requiring a diphthong."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "PHON-001",
+      "rule_type": "phonology",
+      "source_pages": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "PHON-002_identify_pattern_001",
+    "task_id": "PHON-002_identify_pattern_001",
+    "prompt": "Identify the Cree grammatical pattern in this rule.\n\nRule: Words ending in '-e' (such as 'nipe', 'pime') are not pronounced as English monosyllables (like 'snipe', 'pine'). The final 'e' forms a distinct syllable, making the word disyllabic.\nExamples: nip-pe, pim-me",
+    "question": "Identify the Cree grammatical pattern in this rule.\n\nRule: Words ending in '-e' (such as 'nipe', 'pime') are not pronounced as English monosyllables (like 'snipe', 'pine'). The final 'e' forms a distinct syllable, making the word disyllabic.\nExamples: nip-pe, pim-me",
+    "answer": "C V C e -> C V . C e (two syllables, both vowels pronounced)",
+    "task_type": "identify_pattern",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "identify_pattern",
+      "rule_id": "PHON-002",
+      "rule_type": "phonology",
+      "rule_name": "Final -e is a Distinct Syllable (Not Silent)",
+      "pattern": "C V C e -> C V . C e (two syllables, both vowels pronounced)",
+      "verification_pattern": "A Cree word ending in '-e' should be pronounced with the final 'e' as a full vowel sound | Pronunciation of 'nipe' should be as if written 'nip-pe' (two syllables) | Pronunciation of 'pime' should be as if written 'pim-me' (two syllables)",
+      "required_affixes": [],
+      "special_chars": [
+        "'",
+        "-"
+      ],
+      "difficulty": "easy",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "C V C e -> C V . C e (two syllables, both vowels pronounced)",
+        "A Cree word ending in '-e' should be pronounced with the final 'e' as a full vowel sound | Pronunciation of 'nipe' should be as if written 'nip-pe' (two syllables) | Pronunciation of 'pime' should be as if written 'pim-me' (two syllables)",
+        "Words ending in '-e' (such as 'nipe', 'pime') are not pronounced as English monosyllables (like 'snipe', 'pine'). The final 'e' forms a distinct syllable, making the word disyllabic."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "PHON-002",
+      "rule_type": "phonology",
+      "source_pages": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "PHON-002_phonology_010",
+    "task_id": "PHON-002_phonology_010",
+    "prompt": "Analyze this Cree phonology example under the grammar rule.\n\nRule: Words ending in '-e' (such as 'nipe', 'pime') are not pronounced as English monosyllables (like 'snipe', 'pine'). The final 'e' forms a distinct syllable, making the word disyllabic.\nPattern: C V C e -> C V . C e (two syllables, both vowels pronounced)\nCree example: nip-pe\n\nGive the rule-supported analysis or gloss.",
+    "question": "Analyze this Cree phonology example under the grammar rule.\n\nRule: Words ending in '-e' (such as 'nipe', 'pime') are not pronounced as English monosyllables (like 'snipe', 'pine'). The final 'e' forms a distinct syllable, making the word disyllabic.\nPattern: C V C e -> C V . C e (two syllables, both vowels pronounced)\nCree example: nip-pe\n\nGive the rule-supported analysis or gloss.",
+    "answer": "nip-pe = unknown from context (pronunciation guide form). Final 'e' pronounced as a full syllable; word becomes disyllabic",
+    "task_type": "phonology",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "phonology",
+      "rule_id": "PHON-002",
+      "rule_type": "phonology",
+      "rule_name": "Final -e is a Distinct Syllable (Not Silent)",
+      "pattern": "C V C e -> C V . C e (two syllables, both vowels pronounced)",
+      "verification_pattern": "A Cree word ending in '-e' should be pronounced with the final 'e' as a full vowel sound | Pronunciation of 'nipe' should be as if written 'nip-pe' (two syllables) | Pronunciation of 'pime' should be as if written 'pim-me' (two syllables)",
+      "required_affixes": [],
+      "special_chars": [
+        "'",
+        "-"
+      ],
+      "difficulty": "easy",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "C V C e -> C V . C e (two syllables, both vowels pronounced)",
+        "A Cree word ending in '-e' should be pronounced with the final 'e' as a full vowel sound | Pronunciation of 'nipe' should be as if written 'nip-pe' (two syllables) | Pronunciation of 'pime' should be as if written 'pim-me' (two syllables)",
+        "Words ending in '-e' (such as 'nipe', 'pime') are not pronounced as English monosyllables (like 'snipe', 'pine'). The final 'e' forms a distinct syllable, making the word disyllabic."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "PHON-002",
+      "rule_type": "phonology",
+      "source_pages": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "PHON-002_phonology_011",
+    "task_id": "PHON-002_phonology_011",
+    "prompt": "Analyze this Cree phonology example under the grammar rule.\n\nRule: Words ending in '-e' (such as 'nipe', 'pime') are not pronounced as English monosyllables (like 'snipe', 'pine'). The final 'e' forms a distinct syllable, making the word disyllabic.\nPattern: C V C e -> C V . C e (two syllables, both vowels pronounced)\nCree example: pim-me\n\nGive the rule-supported analysis or gloss.",
+    "question": "Analyze this Cree phonology example under the grammar rule.\n\nRule: Words ending in '-e' (such as 'nipe', 'pime') are not pronounced as English monosyllables (like 'snipe', 'pine'). The final 'e' forms a distinct syllable, making the word disyllabic.\nPattern: C V C e -> C V . C e (two syllables, both vowels pronounced)\nCree example: pim-me\n\nGive the rule-supported analysis or gloss.",
+    "answer": "pim-me = unknown from context (pronunciation guide form). Final 'e' pronounced as a full syllable; word becomes disyllabic",
+    "task_type": "phonology",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "phonology",
+      "rule_id": "PHON-002",
+      "rule_type": "phonology",
+      "rule_name": "Final -e is a Distinct Syllable (Not Silent)",
+      "pattern": "C V C e -> C V . C e (two syllables, both vowels pronounced)",
+      "verification_pattern": "A Cree word ending in '-e' should be pronounced with the final 'e' as a full vowel sound | Pronunciation of 'nipe' should be as if written 'nip-pe' (two syllables) | Pronunciation of 'pime' should be as if written 'pim-me' (two syllables)",
+      "required_affixes": [],
+      "special_chars": [
+        "'",
+        "-"
+      ],
+      "difficulty": "easy",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "C V C e -> C V . C e (two syllables, both vowels pronounced)",
+        "A Cree word ending in '-e' should be pronounced with the final 'e' as a full vowel sound | Pronunciation of 'nipe' should be as if written 'nip-pe' (two syllables) | Pronunciation of 'pime' should be as if written 'pim-me' (two syllables)",
+        "Words ending in '-e' (such as 'nipe', 'pime') are not pronounced as English monosyllables (like 'snipe', 'pine'). The final 'e' forms a distinct syllable, making the word disyllabic."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "PHON-002",
+      "rule_type": "phonology",
+      "source_pages": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "ORTH-005_identify_pattern_001",
+    "task_id": "ORTH-005_identify_pattern_001",
+    "prompt": "Identify the Cree grammatical pattern in this rule.\n\nRule: The same Cree word may appear with different spellings in the Gospel of Mark versus the Gospel of John, reflecting pre-standardization orthographic variation. The standardized form generally follows the principles of ORTH-001 through ORTH-004.\nExamples: kenāpik, nippaw",
+    "question": "Identify the Cree grammatical pattern in this rule.\n\nRule: The same Cree word may appear with different spellings in the Gospel of Mark versus the Gospel of John, reflecting pre-standardization orthographic variation. The standardized form generally follows the principles of ORTH-001 through ORTH-004.\nExamples: kenāpik, nippaw",
+    "answer": "Mark spelling : John spelling :: older variant : newer/standardized variant",
+    "task_type": "identify_pattern",
+    "difficulty": "medium",
+    "info": {
+      "task_type": "identify_pattern",
+      "rule_id": "ORTH-005",
+      "rule_type": "orthography",
+      "rule_name": "Spelling Variation Across Gospel Texts (Mark vs John)",
+      "pattern": "Mark spelling : John spelling :: older variant : newer/standardized variant",
+      "verification_pattern": "Given a Mark-spelling Cree word, the learner should be able to predict the standardized (John-type) spelling by applying the stated orthographic rules | Given a John-spelling Cree word, the learner should recognize it as the standardized form",
+      "required_affixes": [],
+      "special_chars": [
+        "-"
+      ],
+      "difficulty": "medium",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "Mark spelling : John spelling :: older variant : newer/standardized variant",
+        "Given a Mark-spelling Cree word, the learner should be able to predict the standardized (John-type) spelling by applying the stated orthographic rules | Given a John-spelling Cree word, the learner should recognize it as the standardized form",
+        "The same Cree word may appear with different spellings in the Gospel of Mark versus the Gospel of John, reflecting pre-standardization orthographic variation. The standardized form generally follows the principles of ORTH-001 through ORTH-004."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "ORTH-005",
+      "rule_type": "orthography",
+      "source_pages": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "ORTH-005_orthography_010",
+    "task_id": "ORTH-005_orthography_010",
+    "prompt": "Analyze this Cree orthography example under the grammar rule.\n\nRule: The same Cree word may appear with different spellings in the Gospel of Mark versus the Gospel of John, reflecting pre-standardization orthographic variation. The standardized form generally follows the principles of ORTH-001 through ORTH-004.\nPattern: Mark spelling : John spelling :: older variant : newer/standardized variant\nCree example: kenāpik\n\nGive the rule-supported analysis or gloss.",
+    "question": "Analyze this Cree orthography example under the grammar rule.\n\nRule: The same Cree word may appear with different spellings in the Gospel of Mark versus the Gospel of John, reflecting pre-standardization orthographic variation. The standardized form generally follows the principles of ORTH-001 through ORTH-004.\nPattern: Mark spelling : John spelling :: older variant : newer/standardized variant\nCree example: kenāpik\n\nGive the rule-supported analysis or gloss.",
+    "answer": "kenāpik = a serpent. Initial vowel change: 'ki-' -> 'ke-'",
+    "task_type": "orthography",
+    "difficulty": "medium",
+    "info": {
+      "task_type": "orthography",
+      "rule_id": "ORTH-005",
+      "rule_type": "orthography",
+      "rule_name": "Spelling Variation Across Gospel Texts (Mark vs John)",
+      "pattern": "Mark spelling : John spelling :: older variant : newer/standardized variant",
+      "verification_pattern": "Given a Mark-spelling Cree word, the learner should be able to predict the standardized (John-type) spelling by applying the stated orthographic rules | Given a John-spelling Cree word, the learner should recognize it as the standardized form",
+      "required_affixes": [],
+      "special_chars": [
+        "'",
+        "-",
+        "ā"
+      ],
+      "difficulty": "medium",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "Mark spelling : John spelling :: older variant : newer/standardized variant",
+        "Given a Mark-spelling Cree word, the learner should be able to predict the standardized (John-type) spelling by applying the stated orthographic rules | Given a John-spelling Cree word, the learner should recognize it as the standardized form",
+        "The same Cree word may appear with different spellings in the Gospel of Mark versus the Gospel of John, reflecting pre-standardization orthographic variation. The standardized form generally follows the principles of ORTH-001 through ORTH-004."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "ORTH-005",
+      "rule_type": "orthography",
+      "source_pages": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "ORTH-005_orthography_011",
+    "task_id": "ORTH-005_orthography_011",
+    "prompt": "Analyze this Cree orthography example under the grammar rule.\n\nRule: The same Cree word may appear with different spellings in the Gospel of Mark versus the Gospel of John, reflecting pre-standardization orthographic variation. The standardized form generally follows the principles of ORTH-001 through ORTH-004.\nPattern: Mark spelling : John spelling :: older variant : newer/standardized variant\nCree example: nippaw\n\nGive the rule-supported analysis or gloss.",
+    "question": "Analyze this Cree orthography example under the grammar rule.\n\nRule: The same Cree word may appear with different spellings in the Gospel of Mark versus the Gospel of John, reflecting pre-standardization orthographic variation. The standardized form generally follows the principles of ORTH-001 through ORTH-004.\nPattern: Mark spelling : John spelling :: older variant : newer/standardized variant\nCree example: nippaw\n\nGive the rule-supported analysis or gloss.",
+    "answer": "nippaw = he sleeps. Single /p/ -> geminate /pp/ (Mark has 'nipaw'; John has 'nippaw' — note direction reversal relative to standardization rule; Mark form is actually the more standardized here)",
+    "task_type": "orthography",
+    "difficulty": "medium",
+    "info": {
+      "task_type": "orthography",
+      "rule_id": "ORTH-005",
+      "rule_type": "orthography",
+      "rule_name": "Spelling Variation Across Gospel Texts (Mark vs John)",
+      "pattern": "Mark spelling : John spelling :: older variant : newer/standardized variant",
+      "verification_pattern": "Given a Mark-spelling Cree word, the learner should be able to predict the standardized (John-type) spelling by applying the stated orthographic rules | Given a John-spelling Cree word, the learner should recognize it as the standardized form",
+      "required_affixes": [],
+      "special_chars": [
+        "'",
+        "-",
+        "—"
+      ],
+      "difficulty": "medium",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "Mark spelling : John spelling :: older variant : newer/standardized variant",
+        "Given a Mark-spelling Cree word, the learner should be able to predict the standardized (John-type) spelling by applying the stated orthographic rules | Given a John-spelling Cree word, the learner should recognize it as the standardized form",
+        "The same Cree word may appear with different spellings in the Gospel of Mark versus the Gospel of John, reflecting pre-standardization orthographic variation. The standardized form generally follows the principles of ORTH-001 through ORTH-004."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "ORTH-005",
+      "rule_type": "orthography",
+      "source_pages": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "ORTH-005_orthography_012",
+    "task_id": "ORTH-005_orthography_012",
+    "prompt": "Analyze this Cree orthography example under the grammar rule.\n\nRule: The same Cree word may appear with different spellings in the Gospel of Mark versus the Gospel of John, reflecting pre-standardization orthographic variation. The standardized form generally follows the principles of ORTH-001 through ORTH-004.\nPattern: Mark spelling : John spelling :: older variant : newer/standardized variant\nCree example: sikoo\n\nGive the rule-supported analysis or gloss.",
+    "question": "Analyze this Cree orthography example under the grammar rule.\n\nRule: The same Cree word may appear with different spellings in the Gospel of Mark versus the Gospel of John, reflecting pre-standardization orthographic variation. The standardized form generally follows the principles of ORTH-001 through ORTH-004.\nPattern: Mark spelling : John spelling :: older variant : newer/standardized variant\nCree example: sikoo\n\nGive the rule-supported analysis or gloss.",
+    "answer": "sikoo = he spits. Accented 'é' + 'e' digraph -> 'i'; double 'ee' collapsed",
+    "task_type": "orthography",
+    "difficulty": "medium",
+    "info": {
+      "task_type": "orthography",
+      "rule_id": "ORTH-005",
+      "rule_type": "orthography",
+      "rule_name": "Spelling Variation Across Gospel Texts (Mark vs John)",
+      "pattern": "Mark spelling : John spelling :: older variant : newer/standardized variant",
+      "verification_pattern": "Given a Mark-spelling Cree word, the learner should be able to predict the standardized (John-type) spelling by applying the stated orthographic rules | Given a John-spelling Cree word, the learner should recognize it as the standardized form",
+      "required_affixes": [],
+      "special_chars": [
+        "'",
+        "-",
+        "é"
+      ],
+      "difficulty": "medium",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "Mark spelling : John spelling :: older variant : newer/standardized variant",
+        "Given a Mark-spelling Cree word, the learner should be able to predict the standardized (John-type) spelling by applying the stated orthographic rules | Given a John-spelling Cree word, the learner should recognize it as the standardized form",
+        "The same Cree word may appear with different spellings in the Gospel of Mark versus the Gospel of John, reflecting pre-standardization orthographic variation. The standardized form generally follows the principles of ORTH-001 through ORTH-004."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "ORTH-005",
+      "rule_type": "orthography",
+      "source_pages": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "ORTH-005_orthography_013",
+    "task_id": "ORTH-005_orthography_013",
+    "prompt": "Analyze this Cree orthography example under the grammar rule.\n\nRule: The same Cree word may appear with different spellings in the Gospel of Mark versus the Gospel of John, reflecting pre-standardization orthographic variation. The standardized form generally follows the principles of ORTH-001 through ORTH-004.\nPattern: Mark spelling : John spelling :: older variant : newer/standardized variant\nCree example: ussine\n\nGive the rule-supported analysis or gloss.",
+    "question": "Analyze this Cree orthography example under the grammar rule.\n\nRule: The same Cree word may appear with different spellings in the Gospel of Mark versus the Gospel of John, reflecting pre-standardization orthographic variation. The standardized form generally follows the principles of ORTH-001 through ORTH-004.\nPattern: Mark spelling : John spelling :: older variant : newer/standardized variant\nCree example: ussine\n\nGive the rule-supported analysis or gloss.",
+    "answer": "ussine = a stone. Single /s/ (Mark, standard) vs geminate /ss/ (John variant); Mark form preferred per ORTH-001",
+    "task_type": "orthography",
+    "difficulty": "medium",
+    "info": {
+      "task_type": "orthography",
+      "rule_id": "ORTH-005",
+      "rule_type": "orthography",
+      "rule_name": "Spelling Variation Across Gospel Texts (Mark vs John)",
+      "pattern": "Mark spelling : John spelling :: older variant : newer/standardized variant",
+      "verification_pattern": "Given a Mark-spelling Cree word, the learner should be able to predict the standardized (John-type) spelling by applying the stated orthographic rules | Given a John-spelling Cree word, the learner should recognize it as the standardized form",
+      "required_affixes": [],
+      "special_chars": [
+        "-"
+      ],
+      "difficulty": "medium",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "Mark spelling : John spelling :: older variant : newer/standardized variant",
+        "Given a Mark-spelling Cree word, the learner should be able to predict the standardized (John-type) spelling by applying the stated orthographic rules | Given a John-spelling Cree word, the learner should recognize it as the standardized form",
+        "The same Cree word may appear with different spellings in the Gospel of Mark versus the Gospel of John, reflecting pre-standardization orthographic variation. The standardized form generally follows the principles of ORTH-001 through ORTH-004."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "ORTH-005",
+      "rule_type": "orthography",
+      "source_pages": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "ORTH-005_orthography_014",
+    "task_id": "ORTH-005_orthography_014",
+    "prompt": "Analyze this Cree orthography example under the grammar rule.\n\nRule: The same Cree word may appear with different spellings in the Gospel of Mark versus the Gospel of John, reflecting pre-standardization orthographic variation. The standardized form generally follows the principles of ORTH-001 through ORTH-004.\nPattern: Mark spelling : John spelling :: older variant : newer/standardized variant\nCree example: ikahepan\n\nGive the rule-supported analysis or gloss.",
+    "question": "Analyze this Cree orthography example under the grammar rule.\n\nRule: The same Cree word may appear with different spellings in the Gospel of Mark versus the Gospel of John, reflecting pre-standardization orthographic variation. The standardized form generally follows the principles of ORTH-001 through ORTH-004.\nPattern: Mark spelling : John spelling :: older variant : newer/standardized variant\nCree example: ikahepan\n\nGive the rule-supported analysis or gloss.",
+    "answer": "ikahepan = a sponge. Initial 'yi-' dropped or reduced to zero onset; 'å' -> 'e' vowel shift",
+    "task_type": "orthography",
+    "difficulty": "medium",
+    "info": {
+      "task_type": "orthography",
+      "rule_id": "ORTH-005",
+      "rule_type": "orthography",
+      "rule_name": "Spelling Variation Across Gospel Texts (Mark vs John)",
+      "pattern": "Mark spelling : John spelling :: older variant : newer/standardized variant",
+      "verification_pattern": "Given a Mark-spelling Cree word, the learner should be able to predict the standardized (John-type) spelling by applying the stated orthographic rules | Given a John-spelling Cree word, the learner should recognize it as the standardized form",
+      "required_affixes": [],
+      "special_chars": [
+        "'",
+        "-",
+        "å"
+      ],
+      "difficulty": "medium",
+      "source_pages": [
+        10
+      ],
+      "confidence": 0.8,
+      "hints": [
+        "Mark spelling : John spelling :: older variant : newer/standardized variant",
+        "Given a Mark-spelling Cree word, the learner should be able to predict the standardized (John-type) spelling by applying the stated orthographic rules | Given a John-spelling Cree word, the learner should recognize it as the standardized form",
+        "The same Cree word may appear with different spellings in the Gospel of Mark versus the Gospel of John, reflecting pre-standardization orthographic variation. The standardized form generally follows the principles of ORTH-001 through ORTH-004."
+      ]
+    },
+    "metadata": {
+      "source": "cree_grammar_rules",
+      "rule_id": "ORTH-005",
+      "rule_type": "orthography",
+      "source_pages": [
+        10
+      ]
+    }
+  }
+]

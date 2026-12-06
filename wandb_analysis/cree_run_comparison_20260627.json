@@ -1,0 +1,539 @@
+[
+  {
+    "name": "cree1865-grammar-only-v1",
+    "remote_id": "kstaw26f",
+    "remote_state": "finished",
+    "remote_created_at": "2026-06-27T10:15:34Z",
+    "remote_summary": {
+      "env/all/reward/mean": 0.2312245753076347,
+      "eval/reward/mean": 0.27169134503360887,
+      "loss:sum": -9.407471507787704,
+      "optim/kl_sample_train_v1": 0.016344742849469185,
+      "optim/entropy": 0.48627734184265137
+    },
+    "local_rows": 50,
+    "local_step_min": 0,
+    "local_step_max": 49,
+    "metric_key_counts": {
+      "total": 1594,
+      "eval": 594,
+      "loss": 2,
+      "task": 312,
+      "ledger": 1053,
+      "kl_entropy": 4
+    },
+    "train_reward_key": "env/all/reward/mean",
+    "train_reward": {
+      "n": 50,
+      "first": 0.1932517755837127,
+      "last": 0.35098223532433515,
+      "delta": 0.15773045974062244,
+      "min": 0.0686618794976613,
+      "max": 0.5022397489201911
+    },
+    "eval_reward_key": "eval/reward/mean",
+    "eval_reward": {
+      "n": 3,
+      "first": 0.21136745484601338,
+      "last": 0.21136745484601338,
+      "delta": 0.0,
+      "min": 0.1668194516498602,
+      "max": 0.27169134503360887
+    },
+    "loss_key": "loss:sum",
+    "loss": {
+      "n": 50,
+      "first": 2.7875626603607087,
+      "last": 10.946738041192294,
+      "delta": 8.159175380831584,
+      "min": -26.322249442338943,
+      "max": 216.11701214313507
+    },
+    "mixed_groups": {
+      "n": 50,
+      "first": 1.0,
+      "last": 1.0,
+      "delta": 0.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "all_good_groups": {
+      "n": 50,
+      "first": 0.0,
+      "last": 0.0,
+      "delta": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "all_bad_groups": {
+      "n": 50,
+      "first": 0.0,
+      "last": 0.0,
+      "delta": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "components": {
+      "grammar_exact": {
+        "n": 50,
+        "first": 0.0,
+        "last": 0.0,
+        "delta": 0.0,
+        "min": 0.0,
+        "max": 0.058333333333333334
+      },
+      "grammar_char": {
+        "n": 50,
+        "first": 0.1316433534184484,
+        "last": 0.564687548778303,
+        "delta": 0.43304419535985456,
+        "min": 0.03764694434007907,
+        "max": 0.6741324964006372
+      },
+      "grammar_pattern": {
+        "n": 50,
+        "first": 0.52265625,
+        "last": 0.6016493055555555,
+        "delta": 0.07899305555555547,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "grammar_affix": {
+        "n": 50,
+        "first": 0.0,
+        "last": 0.010677083333333334,
+        "delta": 0.010677083333333334,
+        "min": 0.0,
+        "max": 0.20833333333333334
+      },
+      "parse_success": {
+        "n": 50,
+        "first": 0.071875,
+        "last": 0.99296875,
+        "delta": 0.9210937499999999,
+        "min": 0.015625,
+        "max": 1.0
+      }
+    },
+    "task_rewards": {
+      "affix_insertion": {
+        "n": 7,
+        "first": 0.1885758022413025,
+        "last": 0.1885758022413025,
+        "delta": 0.0,
+        "min": 0.015820918991724706,
+        "max": 0.33960952663893845
+      },
+      "identify_pattern": {
+        "n": 50,
+        "first": 0.18367510721379238,
+        "last": 0.32661063011348085,
+        "delta": 0.14293552289968847,
+        "min": 0.03003884228282615,
+        "max": 0.4958124901609678
+      },
+      "morphology": {
+        "n": 15,
+        "first": 0.05930370307576347,
+        "last": 0.10383940486960366,
+        "delta": 0.04453570179384019,
+        "min": 0.01339202330397293,
+        "max": 0.23640645357768345
+      },
+      "orthography": {
+        "n": 15,
+        "first": 0.1148907376176129,
+        "last": 0.18102725333242817,
+        "delta": 0.06613651571481527,
+        "min": 0.03847443759655832,
+        "max": 0.4541680386467635
+      },
+      "phonology": {
+        "n": 25,
+        "first": 0.14441067375291558,
+        "last": 0.21027034316032997,
+        "delta": 0.06585966940741439,
+        "min": 0.05675636513748402,
+        "max": 0.46873573524018464
+      },
+      "semantics": {
+        "n": 6,
+        "first": 0.15800758349478392,
+        "last": 0.15800758349478392,
+        "delta": 0.0,
+        "min": 0.07931564241155975,
+        "max": 0.3414696552502729
+      },
+      "sentence_translation": {
+        "n": 40,
+        "first": 0.3269066194609057,
+        "last": 0.47721441598973174,
+        "delta": 0.15030779652882603,
+        "min": 0.30461164723704737,
+        "max": 0.5365098426718953
+      },
+      "syntax": {
+        "n": 2,
+        "first": 0.13053776244734097,
+        "last": 0.13053776244734097,
+        "delta": 0.0,
+        "min": 0.027806493048510118,
+        "max": 0.23326903184617181
+      }
+    }
+  },
+  {
+    "name": "cree1865-english-to-cree-v1",
+    "remote_id": "qdwduuyr",
+    "remote_state": "crashed",
+    "remote_created_at": "2026-06-26T23:06:40Z",
+    "remote_summary": {
+      "env/all/reward/mean": 0.3816926634008768,
+      "eval/reward/mean": 0.34102057013929776,
+      "loss:sum": -0.010833410546183586,
+      "optim/kl_sample_train_v1": 0.022641487419605255,
+      "optim/entropy": 0.14557747542858124
+    },
+    "local_rows": 151,
+    "local_step_min": 0,
+    "local_step_max": 150,
+    "metric_key_counts": {
+      "total": 541,
+      "eval": 242,
+      "loss": 2,
+      "task": 25,
+      "ledger": 234,
+      "kl_entropy": 4
+    },
+    "train_reward_key": "env/all/reward/mean",
+    "train_reward": {
+      "n": 151,
+      "first": 0.20693345177660816,
+      "last": 0.34354754183193864,
+      "delta": 0.13661409005533048,
+      "min": 0.15529579954256947,
+      "max": 0.47
+    },
+    "eval_reward_key": "eval/reward/mean",
+    "eval_reward": {
+      "n": 8,
+      "first": 0.26501764831311725,
+      "last": 0.3409699143703106,
+      "delta": 0.07595226605719335,
+      "min": 0.1843328608609667,
+      "max": 0.3415930920775127
+    },
+    "loss_key": "loss:sum",
+    "loss": {
+      "n": 151,
+      "first": 32.989133881032465,
+      "last": 0.0229072040412575,
+      "delta": -32.966226676991205,
+      "min": -2.011135756969452,
+      "max": 159.1270698159933
+    },
+    "mixed_groups": {
+      "n": 151,
+      "first": 1.0,
+      "last": 1.0,
+      "delta": 0.0,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "all_good_groups": {
+      "n": 151,
+      "first": 0.0,
+      "last": 0.0,
+      "delta": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "all_bad_groups": {
+      "n": 151,
+      "first": 0.0,
+      "last": 0.0,
+      "delta": 0.0,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "components": {
+      "dict_exact": {
+        "n": 151,
+        "first": 0.0,
+        "last": 0.0,
+        "delta": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "dict_target": {
+        "n": 151,
+        "first": 0.0,
+        "last": 0.0,
+        "delta": 0.0,
+        "min": 0.0,
+        "max": 0.0078125
+      },
+      "dict_char_f1": {
+        "n": 151,
+        "first": 0.29402061704865534,
+        "last": 0.4914497948207252,
+        "delta": 0.19742917777206986,
+        "min": 0.2410719772131627,
+        "max": 0.6246464932126696
+      },
+      "dict_orthography": {
+        "n": 151,
+        "first": 0.1125,
+        "last": 0.48596620971620974,
+        "delta": 0.37346620971620975,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "parse_success": {
+        "n": 151,
+        "first": 0.9953125,
+        "last": 1.0,
+        "delta": 0.004687499999999956,
+        "min": 0.953125,
+        "max": 1.0
+      }
+    },
+    "task_rewards": {}
+  },
+  {
+    "name": "cree1865-synthetic-expansion-v1",
+    "remote_id": "hda2wqhl",
+    "remote_state": "finished",
+    "remote_created_at": "2026-06-26T12:37:12Z",
+    "remote_summary": {
+      "env/all/reward/mean": 0.43695652173913047,
+      "eval/reward/mean": 0.32902085284703236,
+      "loss:sum": -3.8146854706155864e-06,
+      "optim/kl_sample_train_v1": 3.0975650133768795e-06,
+      "optim/entropy": 8.214270792450407e-07
+    },
+    "local_rows": 800,
+    "local_step_min": 0,
+    "local_step_max": 799,
+    "metric_key_counts": {
+      "total": 711,
+      "eval": 327,
+      "loss": 2,
+      "task": 50,
+      "ledger": 312,
+      "kl_entropy": 4
+    },
+    "train_reward_key": "env/all/reward/mean",
+    "train_reward": {
+      "n": 800,
+      "first": 0.203152081309818,
+      "last": 0.3802542064469637,
+      "delta": 0.17710212513714574,
+      "min": 0.10056246161069797,
+      "max": 0.7278409090909091
+    },
+    "eval_reward_key": "eval/reward/mean",
+    "eval_reward": {
+      "n": 40,
+      "first": 0.2530077679354402,
+      "last": 0.32819942460982626,
+      "delta": 0.07519165667438604,
+      "min": 0.16465907072734534,
+      "max": 0.32902085284703236
+    },
+    "loss_key": "loss:sum",
+    "loss": {
+      "n": 800,
+      "first": 38.0355240881443,
+      "last": -0.015290901443995608,
+      "delta": -38.0508149895883,
+      "min": -5.493745684623718,
+      "max": 252.08338809013367
+    },
+    "mixed_groups": {
+      "n": 800,
+      "first": 1.0,
+      "last": 0.2,
+      "delta": -0.8,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "all_good_groups": {
+      "n": 800,
+      "first": 0.0,
+      "last": 0.0,
+      "delta": 0.0,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "all_bad_groups": {
+      "n": 800,
+      "first": 0.0,
+      "last": 0.8,
+      "delta": 0.8,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "components": {
+      "dict_exact": {
+        "n": 800,
+        "first": 0.0,
+        "last": 0.0,
+        "delta": 0.0,
+        "min": 0.0,
+        "max": 0.875
+      },
+      "dict_target": {
+        "n": 800,
+        "first": 0.0,
+        "last": 0.0,
+        "delta": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "dict_char_f1": {
+        "n": 800,
+        "first": 0.2844504445140329,
+        "last": 0.421236892704262,
+        "delta": 0.13678644819022912,
+        "min": 0.0,
+        "max": 0.9204545454545454
+      },
+      "dict_orthography": {
+        "n": 800,
+        "first": 0.160546875,
+        "last": 0.75,
+        "delta": 0.589453125,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "parse_success": {
+        "n": 800,
+        "first": 0.996875,
+        "last": 1.0,
+        "delta": 0.0031250000000000444,
+        "min": 0.953125,
+        "max": 1.0
+      }
+    },
+    "task_rewards": {}
+  },
+  {
+    "name": "cree1865-balanced-showcase-v1",
+    "remote_id": "4om7k9ao",
+    "remote_state": "failed",
+    "remote_created_at": "2026-06-25T14:21:30Z",
+    "remote_summary": {
+      "env/all/reward/mean": 0.24211219141873905,
+      "eval/reward/mean": 0.3618222136562329,
+      "loss:sum": -0.367287453263998,
+      "optim/kl_sample_train_v1": 0.014655163511633871,
+      "optim/entropy": 0.09504164010286333
+    },
+    "local_rows": 1007,
+    "local_step_min": 0,
+    "local_step_max": 1006,
+    "metric_key_counts": {
+      "total": 711,
+      "eval": 327,
+      "loss": 2,
+      "task": 50,
+      "ledger": 312,
+      "kl_entropy": 4
+    },
+    "train_reward_key": "env/all/reward/mean",
+    "train_reward": {
+      "n": 1007,
+      "first": 0.24807808474436546,
+      "last": 0.24012411196840738,
+      "delta": -0.00795397277595808,
+      "min": 0.14062462309429302,
+      "max": 0.7040441176470589
+    },
+    "eval_reward_key": "eval/reward/mean",
+    "eval_reward": {
+      "n": 21,
+      "first": 0.29768131961847777,
+      "last": 0.35988877302717764,
+      "delta": 0.062207453408699875,
+      "min": 0.23575398955338034,
+      "max": 0.36460316250862856
+    },
+    "loss_key": "loss:sum",
+    "loss": {
+      "n": 1007,
+      "first": 139.95121989827604,
+      "last": 0.01682773930951953,
+      "delta": -139.93439215896652,
+      "min": -5.899555116891861,
+      "max": 242.68263193964958
+    },
+    "mixed_groups": {
+      "n": 1007,
+      "first": 1.0,
+      "last": 1.0,
+      "delta": 0.0,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "all_good_groups": {
+      "n": 1007,
+      "first": 0.0,
+      "last": 0.0,
+      "delta": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "all_bad_groups": {
+      "n": 1007,
+      "first": 0.0,
+      "last": 0.0,
+      "delta": 0.0,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "components": {
+      "dict_exact": {
+        "n": 1007,
+        "first": 0.00234375,
+        "last": 0.0,
+        "delta": -0.00234375,
+        "min": 0.0,
+        "max": 0.25
+      },
+      "dict_target": {
+        "n": 1007,
+        "first": 0.07237903225806451,
+        "last": 0.0,
+        "delta": -0.07237903225806451,
+        "min": 0.0,
+        "max": 0.75
+      },
+      "dict_char_f1": {
+        "n": 1007,
+        "first": 0.34167827274014917,
+        "last": 0.4894515078452849,
+        "delta": 0.14777323510513574,
+        "min": 0.1865277777777778,
+        "max": 0.8327205882352942
+      },
+      "dict_orthography": {
+        "n": 1007,
+        "first": 0.3088434559811828,
+        "last": 0.0,
+        "delta": -0.3088434559811828,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "parse_success": {
+        "n": 1007,
+        "first": 0.9952998991935484,
+        "last": 1.0,
+        "delta": 0.004700100806451557,
+        "min": 0.9821428571428571,
+        "max": 1.0
+      }
+    },
+    "task_rewards": {}
+  }
+]

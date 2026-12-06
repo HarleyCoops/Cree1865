@@ -9,7 +9,13 @@ from .dataset import (
 from .env import DakotaTinkerEnv
 from .cree import (
     CREE_DEFAULT_SYSTEM_PROMPT,
+    CREE_FLUENCY_SYSTEM_PROMPT,
+    CREE_GRAMMAR_SYSTEM_PROMPT,
+    CreeDictionaryFluencyRubric,
     CreeDictionaryRubric,
+    CreeGrammarRubric,
+    create_cree_fluency_rubric,
+    create_cree_grammar_rubric,
     create_cree_rubric,
 )
 from .ledger import export_reward_ledger, LEDGER_FIELDS
@@ -29,8 +35,14 @@ from .publish import (
 __all__ = [
     "DakotaTinkerEnv",
     "CREE_DEFAULT_SYSTEM_PROMPT",
+    "CREE_GRAMMAR_SYSTEM_PROMPT",
+    "CREE_FLUENCY_SYSTEM_PROMPT",
     "CreeDictionaryRubric",
+    "CreeGrammarRubric",
+    "CreeDictionaryFluencyRubric",
     "create_cree_rubric",
+    "create_cree_grammar_rubric",
+    "create_cree_fluency_rubric",
     "DakotaGrammarDatasetBuilder",
     "DakotaGrammarDataset",
     "DakotaGrammarEnvGroupBuilder",

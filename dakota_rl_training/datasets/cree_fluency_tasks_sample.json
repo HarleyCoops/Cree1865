@@ -1,0 +1,1377 @@
+[
+  {
+    "id": "cree_fluency_000001_page_029_entry_002_page_029_entry_003_compose",
+    "task_id": "cree_fluency_000001_page_029_entry_002_page_029_entry_003_compose",
+    "prompt": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Abandon + Abase\nRequired Cree forms: Wāpi-nāo ; Néti-nāo\nGrammar constraint (ORTH-001): Given a Cree word with a double consonant, the standardized form should reduce it to a single consonant | Compare St. Mark and St. John forms: 'nippaw' (Mark) vs 'nipaw' (John) — 'nipaw' is the preferred standardized form\nAnswer with the Cree utterance only.\n",
+    "question": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Abandon + Abase\nRequired Cree forms: Wāpi-nāo ; Néti-nāo\nGrammar constraint (ORTH-001): Given a Cree word with a double consonant, the standardized form should reduce it to a single consonant | Compare St. Mark and St. John forms: 'nippaw' (Mark) vs 'nipaw' (John) — 'nipaw' is the preferred standardized form\nAnswer with the Cree utterance only.\n",
+    "answer": "Wāpi-nāo Néti-nāo",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "compose_phrase",
+      "difficulty": "easy",
+      "required_lexical_items": [
+        "Wāpi-nāo",
+        "Néti-nāo"
+      ],
+      "source_glosses": [
+        "Abandon",
+        "Abase"
+      ],
+      "required_rules": [
+        "ORTH-001"
+      ],
+      "required_patterns": [
+        "Given a Cree word with a double consonant, the standardized form should reduce it to a single consonant | Compare St. Mark and St. John forms: 'nippaw' (Mark) vs 'nipaw' (John) — 'nipaw' is the preferred standardized form",
+        "Wāpi-nāo Néti-nāo"
+      ],
+      "verification_pattern": "Wāpi-nāo Néti-nāo",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Wāpi-nāo Néti-nāo"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_002",
+        "page_029_entry_003"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "ORTH-001",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000001_page_029_entry_002_page_029_entry_003_repair",
+    "task_id": "cree_fluency_000001_page_029_entry_002_page_029_entry_003_repair",
+    "prompt": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Abandon + Abase\nRequired Cree forms: Wāpi-nāo ; Néti-nāo\nDraft to repair: Néti-nāo / Wāpi-nāo\nAnswer with one corrected Cree utterance only.\n",
+    "question": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Abandon + Abase\nRequired Cree forms: Wāpi-nāo ; Néti-nāo\nDraft to repair: Néti-nāo / Wāpi-nāo\nAnswer with one corrected Cree utterance only.\n",
+    "answer": "Wāpi-nāo Néti-nāo",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "repair_phrase",
+      "difficulty": "easy",
+      "required_lexical_items": [
+        "Wāpi-nāo",
+        "Néti-nāo"
+      ],
+      "source_glosses": [
+        "Abandon",
+        "Abase"
+      ],
+      "required_rules": [
+        "ORTH-001"
+      ],
+      "required_patterns": [
+        "Wāpi-nāo Néti-nāo",
+        "Wāpi-nāo Néti-nāo"
+      ],
+      "verification_pattern": "Wāpi-nāo Néti-nāo",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Wāpi-nāo Néti-nāo"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_002",
+        "page_029_entry_003"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "ORTH-001",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000002_page_029_entry_003_page_029_entry_004_compose",
+    "task_id": "cree_fluency_000002_page_029_entry_003_page_029_entry_004_compose",
+    "prompt": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Abase + Abash\nRequired Cree forms: Néti-nāo ; Wuwanatuchehāo\nGrammar constraint (ORTH-002): Any Cree word containing 'tch' should be rendered as 'ch' in the standardized form | Verifiable by scanning word lists for 'tch' sequences and confirming reduction\nAnswer with the Cree utterance only.\n",
+    "question": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Abase + Abash\nRequired Cree forms: Néti-nāo ; Wuwanatuchehāo\nGrammar constraint (ORTH-002): Any Cree word containing 'tch' should be rendered as 'ch' in the standardized form | Verifiable by scanning word lists for 'tch' sequences and confirming reduction\nAnswer with the Cree utterance only.\n",
+    "answer": "Néti-nāo Wuwanatuchehāo",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "compose_phrase",
+      "difficulty": "easy",
+      "required_lexical_items": [
+        "Néti-nāo",
+        "Wuwanatuchehāo"
+      ],
+      "source_glosses": [
+        "Abase",
+        "Abash"
+      ],
+      "required_rules": [
+        "ORTH-002"
+      ],
+      "required_patterns": [
+        "Any Cree word containing 'tch' should be rendered as 'ch' in the standardized form | Verifiable by scanning word lists for 'tch' sequences and confirming reduction",
+        "Néti-nāo Wuwanatuchehāo"
+      ],
+      "verification_pattern": "Néti-nāo Wuwanatuchehāo",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Néti-nāo Wuwanatuchehāo"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_003",
+        "page_029_entry_004"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "ORTH-002",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000002_page_029_entry_003_page_029_entry_004_repair",
+    "task_id": "cree_fluency_000002_page_029_entry_003_page_029_entry_004_repair",
+    "prompt": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Abase + Abash\nRequired Cree forms: Néti-nāo ; Wuwanatuchehāo\nDraft to repair: Wuwanatuchehāo / Néti-nāo\nAnswer with one corrected Cree utterance only.\n",
+    "question": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Abase + Abash\nRequired Cree forms: Néti-nāo ; Wuwanatuchehāo\nDraft to repair: Wuwanatuchehāo / Néti-nāo\nAnswer with one corrected Cree utterance only.\n",
+    "answer": "Néti-nāo Wuwanatuchehāo",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "repair_phrase",
+      "difficulty": "easy",
+      "required_lexical_items": [
+        "Néti-nāo",
+        "Wuwanatuchehāo"
+      ],
+      "source_glosses": [
+        "Abase",
+        "Abash"
+      ],
+      "required_rules": [
+        "ORTH-002"
+      ],
+      "required_patterns": [
+        "Néti-nāo Wuwanatuchehāo",
+        "Néti-nāo Wuwanatuchehāo"
+      ],
+      "verification_pattern": "Néti-nāo Wuwanatuchehāo",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Néti-nāo Wuwanatuchehāo"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_003",
+        "page_029_entry_004"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "ORTH-002",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000003_page_029_entry_004_page_029_entry_005_compose",
+    "task_id": "cree_fluency_000003_page_029_entry_004_page_029_entry_005_compose",
+    "prompt": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Abash + Abate\nRequired Cree forms: Wuwanatuchehāo ; Pakoopuyew\nGrammar constraint (ORTH-003): Given a Cree word, 'oo' should consistently represent the long or tense vowel and 'o' the short or lax vowel | Compare: 'séekoo' (Mark) vs 'sikoo' (John) — suggests 'oo' encodes a vowel quality present in 'séekoo' that 'sikoo' simplifies\nAnswer with the Cree utterance only.\n",
+    "question": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Abash + Abate\nRequired Cree forms: Wuwanatuchehāo ; Pakoopuyew\nGrammar constraint (ORTH-003): Given a Cree word, 'oo' should consistently represent the long or tense vowel and 'o' the short or lax vowel | Compare: 'séekoo' (Mark) vs 'sikoo' (John) — suggests 'oo' encodes a vowel quality present in 'séekoo' that 'sikoo' simplifies\nAnswer with the Cree utterance only.\n",
+    "answer": "Wuwanatuchehāo Pakoopuyew",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "compose_phrase",
+      "difficulty": "easy",
+      "required_lexical_items": [
+        "Wuwanatuchehāo",
+        "Pakoopuyew"
+      ],
+      "source_glosses": [
+        "Abash",
+        "Abate"
+      ],
+      "required_rules": [
+        "ORTH-003"
+      ],
+      "required_patterns": [
+        "Given a Cree word, 'oo' should consistently represent the long or tense vowel and 'o' the short or lax vowel | Compare: 'séekoo' (Mark) vs 'sikoo' (John) — suggests 'oo' encodes a vowel quality present in 'séekoo' that 'sikoo' simplifies",
+        "Wuwanatuchehāo Pakoopuyew"
+      ],
+      "verification_pattern": "Wuwanatuchehāo Pakoopuyew",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Wuwanatuchehāo Pakoopuyew"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_004",
+        "page_029_entry_005"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "ORTH-003",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000003_page_029_entry_004_page_029_entry_005_repair",
+    "task_id": "cree_fluency_000003_page_029_entry_004_page_029_entry_005_repair",
+    "prompt": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Abash + Abate\nRequired Cree forms: Wuwanatuchehāo ; Pakoopuyew\nDraft to repair: Pakoopuyew / Wuwanatuchehāo\nAnswer with one corrected Cree utterance only.\n",
+    "question": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Abash + Abate\nRequired Cree forms: Wuwanatuchehāo ; Pakoopuyew\nDraft to repair: Pakoopuyew / Wuwanatuchehāo\nAnswer with one corrected Cree utterance only.\n",
+    "answer": "Wuwanatuchehāo Pakoopuyew",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "repair_phrase",
+      "difficulty": "easy",
+      "required_lexical_items": [
+        "Wuwanatuchehāo",
+        "Pakoopuyew"
+      ],
+      "source_glosses": [
+        "Abash",
+        "Abate"
+      ],
+      "required_rules": [
+        "ORTH-003"
+      ],
+      "required_patterns": [
+        "Wuwanatuchehāo Pakoopuyew",
+        "Wuwanatuchehāo Pakoopuyew"
+      ],
+      "verification_pattern": "Wuwanatuchehāo Pakoopuyew",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Wuwanatuchehāo Pakoopuyew"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_004",
+        "page_029_entry_005"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "ORTH-003",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000004_page_029_entry_005_page_029_entry_006_compose",
+    "task_id": "cree_fluency_000004_page_029_entry_005_page_029_entry_006_compose",
+    "prompt": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Abate + Abdomen\nRequired Cree forms: Pakoopuyew ; Mutai\nGrammar constraint (ORTH-004): A word spelled with 'ee' in an older source should appear without 'ee' in the standardized form | Example: 'séekoo' contains 'ee'; standardized 'sikoo' replaces it with 'i'\nAnswer with the Cree utterance only.\n",
+    "question": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Abate + Abdomen\nRequired Cree forms: Pakoopuyew ; Mutai\nGrammar constraint (ORTH-004): A word spelled with 'ee' in an older source should appear without 'ee' in the standardized form | Example: 'séekoo' contains 'ee'; standardized 'sikoo' replaces it with 'i'\nAnswer with the Cree utterance only.\n",
+    "answer": "Pakoopuyew Mutai",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "compose_phrase",
+      "difficulty": "easy",
+      "required_lexical_items": [
+        "Pakoopuyew",
+        "Mutai"
+      ],
+      "source_glosses": [
+        "Abate",
+        "Abdomen"
+      ],
+      "required_rules": [
+        "ORTH-004"
+      ],
+      "required_patterns": [
+        "A word spelled with 'ee' in an older source should appear without 'ee' in the standardized form | Example: 'séekoo' contains 'ee'; standardized 'sikoo' replaces it with 'i'",
+        "Pakoopuyew Mutai"
+      ],
+      "verification_pattern": "Pakoopuyew Mutai",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Pakoopuyew Mutai"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_005",
+        "page_029_entry_006"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "ORTH-004",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000004_page_029_entry_005_page_029_entry_006_repair",
+    "task_id": "cree_fluency_000004_page_029_entry_005_page_029_entry_006_repair",
+    "prompt": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Abate + Abdomen\nRequired Cree forms: Pakoopuyew ; Mutai\nDraft to repair: Mutai / Pakoopuyew\nAnswer with one corrected Cree utterance only.\n",
+    "question": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Abate + Abdomen\nRequired Cree forms: Pakoopuyew ; Mutai\nDraft to repair: Mutai / Pakoopuyew\nAnswer with one corrected Cree utterance only.\n",
+    "answer": "Pakoopuyew Mutai",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "repair_phrase",
+      "difficulty": "easy",
+      "required_lexical_items": [
+        "Pakoopuyew",
+        "Mutai"
+      ],
+      "source_glosses": [
+        "Abate",
+        "Abdomen"
+      ],
+      "required_rules": [
+        "ORTH-004"
+      ],
+      "required_patterns": [
+        "Pakoopuyew Mutai",
+        "Pakoopuyew Mutai"
+      ],
+      "verification_pattern": "Pakoopuyew Mutai",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Pakoopuyew Mutai"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_005",
+        "page_029_entry_006"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "ORTH-004",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000005_page_029_entry_006_page_029_entry_007_compose",
+    "task_id": "cree_fluency_000005_page_029_entry_006_page_029_entry_007_compose",
+    "prompt": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Abdomen + Abhor\nRequired Cree forms: Mutai ; Pukwa-tāo\nGrammar constraint (PHON-001): Each letter in a Cree word must be assigned a phonetic value | No letter may be skipped in pronunciation\nAnswer with the Cree utterance only.\n",
+    "question": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Abdomen + Abhor\nRequired Cree forms: Mutai ; Pukwa-tāo\nGrammar constraint (PHON-001): Each letter in a Cree word must be assigned a phonetic value | No letter may be skipped in pronunciation\nAnswer with the Cree utterance only.\n",
+    "answer": "Mutai Pukwa-tāo",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "compose_phrase",
+      "difficulty": "easy",
+      "required_lexical_items": [
+        "Mutai",
+        "Pukwa-tāo"
+      ],
+      "source_glosses": [
+        "Abdomen",
+        "Abhor"
+      ],
+      "required_rules": [
+        "PHON-001"
+      ],
+      "required_patterns": [
+        "Each letter in a Cree word must be assigned a phonetic value | No letter may be skipped in pronunciation",
+        "Mutai Pukwa-tāo"
+      ],
+      "verification_pattern": "Mutai Pukwa-tāo",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Mutai Pukwa-tāo"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_006",
+        "page_029_entry_007"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "PHON-001",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000005_page_029_entry_006_page_029_entry_007_repair",
+    "task_id": "cree_fluency_000005_page_029_entry_006_page_029_entry_007_repair",
+    "prompt": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Abdomen + Abhor\nRequired Cree forms: Mutai ; Pukwa-tāo\nDraft to repair: Pukwa-tāo / Mutai\nAnswer with one corrected Cree utterance only.\n",
+    "question": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Abdomen + Abhor\nRequired Cree forms: Mutai ; Pukwa-tāo\nDraft to repair: Pukwa-tāo / Mutai\nAnswer with one corrected Cree utterance only.\n",
+    "answer": "Mutai Pukwa-tāo",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "repair_phrase",
+      "difficulty": "easy",
+      "required_lexical_items": [
+        "Mutai",
+        "Pukwa-tāo"
+      ],
+      "source_glosses": [
+        "Abdomen",
+        "Abhor"
+      ],
+      "required_rules": [
+        "PHON-001"
+      ],
+      "required_patterns": [
+        "Mutai Pukwa-tāo",
+        "Mutai Pukwa-tāo"
+      ],
+      "verification_pattern": "Mutai Pukwa-tāo",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Mutai Pukwa-tāo"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_006",
+        "page_029_entry_007"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "PHON-001",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000006_page_029_entry_007_page_029_entry_008_compose",
+    "task_id": "cree_fluency_000006_page_029_entry_007_page_029_entry_008_compose",
+    "prompt": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Abhor + Abhorrence\nRequired Cree forms: Pukwa-tāo ; Pukwasewāwin\nGrammar constraint (PHON-002): A Cree word ending in '-e' should be pronounced with the final 'e' as a full vowel sound | Pronunciation of 'nipe' should be as if written 'nip-pe' (two syllables) | Pronunciation of 'pime' should be as if written 'pim-me' (two syllables)\nAnswer with the Cree utterance only.\n",
+    "question": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Abhor + Abhorrence\nRequired Cree forms: Pukwa-tāo ; Pukwasewāwin\nGrammar constraint (PHON-002): A Cree word ending in '-e' should be pronounced with the final 'e' as a full vowel sound | Pronunciation of 'nipe' should be as if written 'nip-pe' (two syllables) | Pronunciation of 'pime' should be as if written 'pim-me' (two syllables)\nAnswer with the Cree utterance only.\n",
+    "answer": "Pukwa-tāo Pukwasewāwin",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "compose_phrase",
+      "difficulty": "easy",
+      "required_lexical_items": [
+        "Pukwa-tāo",
+        "Pukwasewāwin"
+      ],
+      "source_glosses": [
+        "Abhor",
+        "Abhorrence"
+      ],
+      "required_rules": [
+        "PHON-002"
+      ],
+      "required_patterns": [
+        "A Cree word ending in '-e' should be pronounced with the final 'e' as a full vowel sound | Pronunciation of 'nipe' should be as if written 'nip-pe' (two syllables) | Pronunciation of 'pime' should be as if written 'pim-me' (two syllables)",
+        "Pukwa-tāo Pukwasewāwin"
+      ],
+      "verification_pattern": "Pukwa-tāo Pukwasewāwin",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Pukwa-tāo Pukwasewāwin"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_007",
+        "page_029_entry_008"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "PHON-002",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000006_page_029_entry_007_page_029_entry_008_repair",
+    "task_id": "cree_fluency_000006_page_029_entry_007_page_029_entry_008_repair",
+    "prompt": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Abhor + Abhorrence\nRequired Cree forms: Pukwa-tāo ; Pukwasewāwin\nDraft to repair: Pukwasewāwin / Pukwa-tāo\nAnswer with one corrected Cree utterance only.\n",
+    "question": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Abhor + Abhorrence\nRequired Cree forms: Pukwa-tāo ; Pukwasewāwin\nDraft to repair: Pukwasewāwin / Pukwa-tāo\nAnswer with one corrected Cree utterance only.\n",
+    "answer": "Pukwa-tāo Pukwasewāwin",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "repair_phrase",
+      "difficulty": "easy",
+      "required_lexical_items": [
+        "Pukwa-tāo",
+        "Pukwasewāwin"
+      ],
+      "source_glosses": [
+        "Abhor",
+        "Abhorrence"
+      ],
+      "required_rules": [
+        "PHON-002"
+      ],
+      "required_patterns": [
+        "Pukwa-tāo Pukwasewāwin",
+        "Pukwa-tāo Pukwasewāwin"
+      ],
+      "verification_pattern": "Pukwa-tāo Pukwasewāwin",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Pukwa-tāo Pukwasewāwin"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_007",
+        "page_029_entry_008"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "PHON-002",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000007_page_029_entry_008_page_029_entry_009_compose",
+    "task_id": "cree_fluency_000007_page_029_entry_008_page_029_entry_009_compose",
+    "prompt": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Abhorrence + Abide\nRequired Cree forms: Pukwasewāwin ; Itow\nGrammar constraint (ORTH-005): Given a Mark-spelling Cree word, the learner should be able to predict the standardized (John-type) spelling by applying the stated orthographic rules | Given a John-spelling Cree word, the learner should recognize it as the standardized form\nAnswer with the Cree utterance only.\n",
+    "question": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Abhorrence + Abide\nRequired Cree forms: Pukwasewāwin ; Itow\nGrammar constraint (ORTH-005): Given a Mark-spelling Cree word, the learner should be able to predict the standardized (John-type) spelling by applying the stated orthographic rules | Given a John-spelling Cree word, the learner should recognize it as the standardized form\nAnswer with the Cree utterance only.\n",
+    "answer": "Pukwasewāwin Itow",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "compose_phrase",
+      "difficulty": "easy",
+      "required_lexical_items": [
+        "Pukwasewāwin",
+        "Itow"
+      ],
+      "source_glosses": [
+        "Abhorrence",
+        "Abide"
+      ],
+      "required_rules": [
+        "ORTH-005"
+      ],
+      "required_patterns": [
+        "Given a Mark-spelling Cree word, the learner should be able to predict the standardized (John-type) spelling by applying the stated orthographic rules | Given a John-spelling Cree word, the learner should recognize it as the standardized form",
+        "Pukwasewāwin Itow"
+      ],
+      "verification_pattern": "Pukwasewāwin Itow",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Pukwasewāwin Itow"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_008",
+        "page_029_entry_009"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "ORTH-005",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000007_page_029_entry_008_page_029_entry_009_repair",
+    "task_id": "cree_fluency_000007_page_029_entry_008_page_029_entry_009_repair",
+    "prompt": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Abhorrence + Abide\nRequired Cree forms: Pukwasewāwin ; Itow\nDraft to repair: Itow / Pukwasewāwin\nAnswer with one corrected Cree utterance only.\n",
+    "question": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Abhorrence + Abide\nRequired Cree forms: Pukwasewāwin ; Itow\nDraft to repair: Itow / Pukwasewāwin\nAnswer with one corrected Cree utterance only.\n",
+    "answer": "Pukwasewāwin Itow",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "repair_phrase",
+      "difficulty": "easy",
+      "required_lexical_items": [
+        "Pukwasewāwin",
+        "Itow"
+      ],
+      "source_glosses": [
+        "Abhorrence",
+        "Abide"
+      ],
+      "required_rules": [
+        "ORTH-005"
+      ],
+      "required_patterns": [
+        "Pukwasewāwin Itow",
+        "Pukwasewāwin Itow"
+      ],
+      "verification_pattern": "Pukwasewāwin Itow",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Pukwasewāwin Itow"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_008",
+        "page_029_entry_009"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "ORTH-005",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000008_page_029_entry_009_page_029_entry_010_compose",
+    "task_id": "cree_fluency_000008_page_029_entry_009_page_029_entry_010_compose",
+    "prompt": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Abide + Abide\nRequired Cree forms: Itow ; Upew\nGrammar constraint (interlinear_p10_translation): translation_accuracy\nAnswer with the Cree utterance only.\n",
+    "question": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Abide + Abide\nRequired Cree forms: Itow ; Upew\nGrammar constraint (interlinear_p10_translation): translation_accuracy\nAnswer with the Cree utterance only.\n",
+    "answer": "Itow Upew",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "medium",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "compose_phrase",
+      "difficulty": "medium",
+      "required_lexical_items": [
+        "Itow",
+        "Upew"
+      ],
+      "source_glosses": [
+        "Abide",
+        "Abide"
+      ],
+      "required_rules": [
+        "interlinear_p10_translation"
+      ],
+      "required_patterns": [
+        "translation_accuracy",
+        "Itow Upew"
+      ],
+      "verification_pattern": "Itow Upew",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Itow Upew"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_009",
+        "page_029_entry_010"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "interlinear_p10_translation",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000008_page_029_entry_009_page_029_entry_010_repair",
+    "task_id": "cree_fluency_000008_page_029_entry_009_page_029_entry_010_repair",
+    "prompt": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Abide + Abide\nRequired Cree forms: Itow ; Upew\nDraft to repair: Upew / Itow\nAnswer with one corrected Cree utterance only.\n",
+    "question": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Abide + Abide\nRequired Cree forms: Itow ; Upew\nDraft to repair: Upew / Itow\nAnswer with one corrected Cree utterance only.\n",
+    "answer": "Itow Upew",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "medium",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "repair_phrase",
+      "difficulty": "medium",
+      "required_lexical_items": [
+        "Itow",
+        "Upew"
+      ],
+      "source_glosses": [
+        "Abide",
+        "Abide"
+      ],
+      "required_rules": [
+        "interlinear_p10_translation"
+      ],
+      "required_patterns": [
+        "Itow Upew",
+        "Itow Upew"
+      ],
+      "verification_pattern": "Itow Upew",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Itow Upew"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_009",
+        "page_029_entry_010"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "interlinear_p10_translation",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000009_page_029_entry_010_page_029_entry_011_compose",
+    "task_id": "cree_fluency_000009_page_029_entry_010_page_029_entry_011_compose",
+    "prompt": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Abide + Ability\nRequired Cree forms: Upew ; Kuskéhoowin\nGrammar constraint (interlinear_p10_translation): translation_accuracy\nAnswer with the Cree utterance only.\n",
+    "question": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Abide + Ability\nRequired Cree forms: Upew ; Kuskéhoowin\nGrammar constraint (interlinear_p10_translation): translation_accuracy\nAnswer with the Cree utterance only.\n",
+    "answer": "Upew Kuskéhoowin",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "medium",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "compose_phrase",
+      "difficulty": "medium",
+      "required_lexical_items": [
+        "Upew",
+        "Kuskéhoowin"
+      ],
+      "source_glosses": [
+        "Abide",
+        "Ability"
+      ],
+      "required_rules": [
+        "interlinear_p10_translation"
+      ],
+      "required_patterns": [
+        "translation_accuracy",
+        "Upew Kuskéhoowin"
+      ],
+      "verification_pattern": "Upew Kuskéhoowin",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Upew Kuskéhoowin"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_010",
+        "page_029_entry_011"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "interlinear_p10_translation",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000009_page_029_entry_010_page_029_entry_011_repair",
+    "task_id": "cree_fluency_000009_page_029_entry_010_page_029_entry_011_repair",
+    "prompt": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Abide + Ability\nRequired Cree forms: Upew ; Kuskéhoowin\nDraft to repair: Kuskéhoowin / Upew\nAnswer with one corrected Cree utterance only.\n",
+    "question": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Abide + Ability\nRequired Cree forms: Upew ; Kuskéhoowin\nDraft to repair: Kuskéhoowin / Upew\nAnswer with one corrected Cree utterance only.\n",
+    "answer": "Upew Kuskéhoowin",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "medium",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "repair_phrase",
+      "difficulty": "medium",
+      "required_lexical_items": [
+        "Upew",
+        "Kuskéhoowin"
+      ],
+      "source_glosses": [
+        "Abide",
+        "Ability"
+      ],
+      "required_rules": [
+        "interlinear_p10_translation"
+      ],
+      "required_patterns": [
+        "Upew Kuskéhoowin",
+        "Upew Kuskéhoowin"
+      ],
+      "verification_pattern": "Upew Kuskéhoowin",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Upew Kuskéhoowin"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_010",
+        "page_029_entry_011"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "interlinear_p10_translation",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000010_page_029_entry_011_page_029_entry_012_compose",
+    "task_id": "cree_fluency_000010_page_029_entry_011_page_029_entry_012_compose",
+    "prompt": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Ability + Able\nRequired Cree forms: Kuskéhoowin ; Kuskétow\nGrammar constraint (interlinear_p10_translation): translation_accuracy\nAnswer with the Cree utterance only.\n",
+    "question": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Ability + Able\nRequired Cree forms: Kuskéhoowin ; Kuskétow\nGrammar constraint (interlinear_p10_translation): translation_accuracy\nAnswer with the Cree utterance only.\n",
+    "answer": "Kuskéhoowin Kuskétow",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "medium",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "compose_phrase",
+      "difficulty": "medium",
+      "required_lexical_items": [
+        "Kuskéhoowin",
+        "Kuskétow"
+      ],
+      "source_glosses": [
+        "Ability",
+        "Able"
+      ],
+      "required_rules": [
+        "interlinear_p10_translation"
+      ],
+      "required_patterns": [
+        "translation_accuracy",
+        "Kuskéhoowin Kuskétow"
+      ],
+      "verification_pattern": "Kuskéhoowin Kuskétow",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Kuskéhoowin Kuskétow"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_011",
+        "page_029_entry_012"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "interlinear_p10_translation",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000010_page_029_entry_011_page_029_entry_012_repair",
+    "task_id": "cree_fluency_000010_page_029_entry_011_page_029_entry_012_repair",
+    "prompt": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Ability + Able\nRequired Cree forms: Kuskéhoowin ; Kuskétow\nDraft to repair: Kuskétow / Kuskéhoowin\nAnswer with one corrected Cree utterance only.\n",
+    "question": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Ability + Able\nRequired Cree forms: Kuskéhoowin ; Kuskétow\nDraft to repair: Kuskétow / Kuskéhoowin\nAnswer with one corrected Cree utterance only.\n",
+    "answer": "Kuskéhoowin Kuskétow",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "medium",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "repair_phrase",
+      "difficulty": "medium",
+      "required_lexical_items": [
+        "Kuskéhoowin",
+        "Kuskétow"
+      ],
+      "source_glosses": [
+        "Ability",
+        "Able"
+      ],
+      "required_rules": [
+        "interlinear_p10_translation"
+      ],
+      "required_patterns": [
+        "Kuskéhoowin Kuskétow",
+        "Kuskéhoowin Kuskétow"
+      ],
+      "verification_pattern": "Kuskéhoowin Kuskétow",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Kuskéhoowin Kuskétow"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_011",
+        "page_029_entry_012"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "interlinear_p10_translation",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000011_page_029_entry_012_page_029_entry_013_compose",
+    "task_id": "cree_fluency_000011_page_029_entry_012_page_029_entry_013_compose",
+    "prompt": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Able + Able-bodied\nRequired Cree forms: Kuskétow ; Muskowisēw\nGrammar constraint (interlinear_p10_translation): translation_accuracy\nAnswer with the Cree utterance only.\n",
+    "question": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Able + Able-bodied\nRequired Cree forms: Kuskétow ; Muskowisēw\nGrammar constraint (interlinear_p10_translation): translation_accuracy\nAnswer with the Cree utterance only.\n",
+    "answer": "Kuskétow Muskowisēw",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "medium",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "compose_phrase",
+      "difficulty": "medium",
+      "required_lexical_items": [
+        "Kuskétow",
+        "Muskowisēw"
+      ],
+      "source_glosses": [
+        "Able",
+        "Able-bodied"
+      ],
+      "required_rules": [
+        "interlinear_p10_translation"
+      ],
+      "required_patterns": [
+        "translation_accuracy",
+        "Kuskétow Muskowisēw"
+      ],
+      "verification_pattern": "Kuskétow Muskowisēw",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Kuskétow Muskowisēw"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_012",
+        "page_029_entry_013"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "interlinear_p10_translation",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000011_page_029_entry_012_page_029_entry_013_repair",
+    "task_id": "cree_fluency_000011_page_029_entry_012_page_029_entry_013_repair",
+    "prompt": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Able + Able-bodied\nRequired Cree forms: Kuskétow ; Muskowisēw\nDraft to repair: Muskowisēw / Kuskétow\nAnswer with one corrected Cree utterance only.\n",
+    "question": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Able + Able-bodied\nRequired Cree forms: Kuskétow ; Muskowisēw\nDraft to repair: Muskowisēw / Kuskétow\nAnswer with one corrected Cree utterance only.\n",
+    "answer": "Kuskétow Muskowisēw",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "medium",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "repair_phrase",
+      "difficulty": "medium",
+      "required_lexical_items": [
+        "Kuskétow",
+        "Muskowisēw"
+      ],
+      "source_glosses": [
+        "Able",
+        "Able-bodied"
+      ],
+      "required_rules": [
+        "interlinear_p10_translation"
+      ],
+      "required_patterns": [
+        "Kuskétow Muskowisēw",
+        "Kuskétow Muskowisēw"
+      ],
+      "verification_pattern": "Kuskétow Muskowisēw",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Kuskétow Muskowisēw"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_012",
+        "page_029_entry_013"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "interlinear_p10_translation",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000012_page_029_entry_013_page_029_entry_014_compose",
+    "task_id": "cree_fluency_000012_page_029_entry_013_page_029_entry_014_compose",
+    "prompt": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Able-bodied + Ablution\nRequired Cree forms: Muskowisēw ; Kisepākinikāwin\nGrammar constraint (interlinear_p10_translation): translation_accuracy\nAnswer with the Cree utterance only.\n",
+    "question": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Able-bodied + Ablution\nRequired Cree forms: Muskowisēw ; Kisepākinikāwin\nGrammar constraint (interlinear_p10_translation): translation_accuracy\nAnswer with the Cree utterance only.\n",
+    "answer": "Muskowisēw Kisepākinikāwin",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "compose_phrase",
+      "difficulty": "easy",
+      "required_lexical_items": [
+        "Muskowisēw",
+        "Kisepākinikāwin"
+      ],
+      "source_glosses": [
+        "Able-bodied",
+        "Ablution"
+      ],
+      "required_rules": [
+        "interlinear_p10_translation"
+      ],
+      "required_patterns": [
+        "translation_accuracy",
+        "Muskowisēw Kisepākinikāwin"
+      ],
+      "verification_pattern": "Muskowisēw Kisepākinikāwin",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Muskowisēw Kisepākinikāwin"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_013",
+        "page_029_entry_014"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "interlinear_p10_translation",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000012_page_029_entry_013_page_029_entry_014_repair",
+    "task_id": "cree_fluency_000012_page_029_entry_013_page_029_entry_014_repair",
+    "prompt": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Able-bodied + Ablution\nRequired Cree forms: Muskowisēw ; Kisepākinikāwin\nDraft to repair: Kisepākinikāwin / Muskowisēw\nAnswer with one corrected Cree utterance only.\n",
+    "question": "Repair this source-bounded synthetic Cree utterance so it preserves the intended dictionary word choices.\nIntended English context: Able-bodied + Ablution\nRequired Cree forms: Muskowisēw ; Kisepākinikāwin\nDraft to repair: Kisepākinikāwin / Muskowisēw\nAnswer with one corrected Cree utterance only.\n",
+    "answer": "Muskowisēw Kisepākinikāwin",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "repair_phrase",
+      "difficulty": "easy",
+      "required_lexical_items": [
+        "Muskowisēw",
+        "Kisepākinikāwin"
+      ],
+      "source_glosses": [
+        "Able-bodied",
+        "Ablution"
+      ],
+      "required_rules": [
+        "interlinear_p10_translation"
+      ],
+      "required_patterns": [
+        "Muskowisēw Kisepākinikāwin",
+        "Muskowisēw Kisepākinikāwin"
+      ],
+      "verification_pattern": "Muskowisēw Kisepākinikāwin",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Muskowisēw Kisepākinikāwin"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_013",
+        "page_029_entry_014"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "interlinear_p10_translation",
+      "grammar_only": false
+    }
+  },
+  {
+    "id": "cree_fluency_000013_page_029_entry_014_page_029_entry_015_compose",
+    "task_id": "cree_fluency_000013_page_029_entry_014_page_029_entry_015_compose",
+    "prompt": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Ablution + Ably\nRequired Cree forms: Kisepākinikāwin ; Sòke\nGrammar constraint (interlinear_p10_translation): translation_accuracy\nAnswer with the Cree utterance only.\n",
+    "question": "Using only the Cree dictionary forms below, write a short Cree phrase or utterance. Do not answer as a lookup list and do not add unsupported Cree words.\nEnglish intent: Ablution + Ably\nRequired Cree forms: Kisepākinikāwin ; Sòke\nGrammar constraint (interlinear_p10_translation): translation_accuracy\nAnswer with the Cree utterance only.\n",
+    "answer": "Kisepākinikāwin Sòke",
+    "task_type": "dictionary_grounded_fluency",
+    "difficulty": "easy",
+    "info": {
+      "task_type": "dictionary_grounded_fluency",
+      "fluency_task": "compose_phrase",
+      "difficulty": "easy",
+      "required_lexical_items": [
+        "Kisepākinikāwin",
+        "Sòke"
+      ],
+      "source_glosses": [
+        "Ablution",
+        "Ably"
+      ],
+      "required_rules": [
+        "interlinear_p10_translation"
+      ],
+      "required_patterns": [
+        "translation_accuracy",
+        "Kisepākinikāwin Sòke"
+      ],
+      "verification_pattern": "Kisepākinikāwin Sòke",
+      "forbidden_terms": [
+        "I do not know",
+        "not in the source",
+        "unsupported",
+        "cannot determine",
+        "no dictionary entry"
+      ],
+      "min_response_tokens": 2,
+      "max_response_tokens": 18,
+      "hints": [
+        "Kisepākinikāwin Sòke"
+      ]
+    },
+    "metadata": {
+      "source": "cree_dictionary_grounded_fluency_v1",
+      "source_entries": [
+        "page_029_entry_014",
+        "page_029_entry_015"
+      ],
+      "source_pages": [
+        29,
+        29
+      ],
+      "grammar_rule_id": "interlinear_p10_translation",
+      "grammar_only": false
+    }
+  }
+]

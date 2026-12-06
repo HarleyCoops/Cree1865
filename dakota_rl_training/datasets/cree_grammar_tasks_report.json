@@ -1,0 +1,32 @@
+{
+  "source": "cree_grammar_rules",
+  "rules_dir": "data\\cree_grammar_frontmatter_full_20260626\\rl_training_rules",
+  "source_rule_count": 363,
+  "task_count": 881,
+  "task_type_counts": {
+    "affix_insertion": 13,
+    "identify_pattern": 363,
+    "morphology": 52,
+    "orthography": 82,
+    "phonology": 111,
+    "semantics": 18,
+    "sentence_translation": 240,
+    "syntax": 2
+  },
+  "banned_task_types": [
+    "reverse_translation",
+    "word_translation"
+  ],
+  "banned_task_count": 0,
+  "rules_with_affixes": 32,
+  "grammar_only": true,
+  "train_task_count": 793,
+  "eval_task_count": 88,
+  "outputs": {
+    "all": "dakota_rl_training\\datasets\\cree_grammar_tasks_complete.jsonl",
+    "train": "dakota_rl_training\\datasets\\cree_grammar_tasks_train.jsonl",
+    "eval": "dakota_rl_training\\datasets\\cree_grammar_tasks_eval.jsonl",
+    "sample": "dakota_rl_training\\datasets\\cree_grammar_tasks_sample.json",
+    "report": "dakota_rl_training\\datasets\\cree_grammar_tasks_report.json"
+  }
+}
